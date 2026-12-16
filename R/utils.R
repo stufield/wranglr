@@ -8,6 +8,14 @@ is_seq <- getFromNamespace("is_seq", "helpr")
 get_analytes <- getFromNamespace("get_analytes", "helpr")
 get_meta <- getFromNamespace("get_meta", "helpr")
 
+# A wrapper so tests can mock it. `interactive()` itself can't be mocked: the
+# byte-compiler inlines it in an installed package, so a mock of
+# `base::interactive()` works under `devtools::test()` but is ignored in
+# `R CMD check` and `covr`.
+is_interactive <- function() {
+  interactive()
+}
+
 
 # Deprecation without the \pkg{lifecycle} ----
 #   - build the same conditions as base R `.Deprecated()` / `.Defunct()`

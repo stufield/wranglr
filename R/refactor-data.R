@@ -34,7 +34,7 @@ refactor_data <- function(data) {
     levs <- levels(data[[meta]])
     data[[meta]] <- droplevels(data[[meta]])
     sdiff <- setdiff(levs, levels(data[[meta]]))
-    if ( length(sdiff) > 0L && interactive() ) {
+    if ( length(sdiff) > 0L && is_interactive() ) {
       signal_info(
         paste("Dropping levels", value(sdiff), "from", value(meta))
       )
