@@ -1,5 +1,10 @@
 # wranglr (development version)
 
+## Breaking changes
+
+* `impute_predictors()` is removed. It has been defunct, giving an error when
+  called, since 0.0.3. There is no replacement.
+
 ## Deprecated
 
 * `get_anno()`, `grep_anno()`, `seq_lookup()`, and `seqify()` (the `anno`
@@ -9,6 +14,10 @@
 
 ## Dependencies
 
+* **lifecycle** was called at run time by `impute_predictors()` but was only in
+  `Suggests`, so that function failed without it. The function is removed, so
+  nothing calls **lifecycle** at run time. It stays in `Suggests` for the help
+  page badges.
 * **withr** is now in `Imports`; `impute_missing()` calls
   `withr::with_seed()` and failed when it was not installed. It is loaded on
   first use, not at `library(wranglr)`.
