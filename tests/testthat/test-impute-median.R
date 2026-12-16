@@ -4,20 +4,48 @@ x <- withr::with_seed(101, sample(c("fat", "moose", "cat"),
 x <- c(x, NA_character_)
 
 # character ----
-test_that("the `impute_median()` charcter method returns correct value", {
-  expect_equal(
-    withr::with_seed(1, impute_median(x)),
-    c(x[-11L], "moose")   # chooses 'moose'
-  )
+test_that("the `impute_median()` character method fills `NA` with an existing value", {
+  out <- withr::with_seed(1, impute_median(x))
+  expect_equal(out[-11L], x[-11L])          # the rest is untouched
+  expect_true(out[11L] %in% unique(na.omit(x)))
+  expect_false(anyNA(out))
+  expect_equal(impute_median(x[-11L]), x[-11L])   # no `NA`: unchanged
+})
+
+test_that("the `impute_median()` character method is weighted by frequency", {
+  # the weights belonged to the wrong values: a value that makes up 90% was
+  # drawn about 10% of the time (and the reverse)
+  y   <- c(rep("b", 90L), rep("a", 10L), rep(NA, 2000L))
+  out <- withr::with_seed(1, impute_median(y))
+  p_b <- mean(out[101:2100] == "b")
+  expect_gt(p_b, 0.87)
+  expect_lt(p_b, 0.93)
+  expect_equal(out[1:100], y[1:100])
+})
+
+test_that("the `impute_median()` character method allows more `NA` than values", {
+  # used to fail: "cannot take a sample larger than the population"
+  y <- c("a", "b", NA, NA, NA, NA)
+  out <- withr::with_seed(1, impute_median(y))
+  expect_false(anyNA(out))
+  expect_true(all(out %in% c("a", "b")))
+  expect_equal(impute_median(c("a", NA, NA)), c("a", "a", "a"))
+})
+
+test_that("the `impute_median()` character method errors if all are `NA`", {
+  expect_error(impute_median(c(NA_character_, NA)), "no non-missing values",
+               fixed = TRUE)
 })
 
 # factor ----
-test_that("the `impute_median()` factor method errors out", {
-  y <- factor(x)
-  expect_equal(
-    withr::with_seed(1, impute_median(y)),
-    c(y[-11L], factor("moose"))   # chooses 'moose'
-  )
+test_that("the `impute_median()` factor method keeps the levels", {
+  y   <- factor(x, levels = c("cat", "fat", "moose", "unused"))
+  out <- withr::with_seed(1, impute_median(y))
+  expect_s3_class(out, "factor")
+  expect_equal(levels(out), levels(y))
+  expect_equal(out[-11L], y[-11L])
+  expect_false(anyNA(out))
+  expect_true(as.character(out[11L]) %in% unique(na.omit(x)))
 })
 
 # numeric ----
