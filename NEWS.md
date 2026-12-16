@@ -1,4 +1,4 @@
-# wranglr (development version)
+# wranglr 0.0.4
 
 ## Breaking changes
 
@@ -25,7 +25,7 @@
   imputed strings or factors.
 
 * `impute_predictors()` is removed. It has been defunct, giving an error when
-  called, since 0.0.3. There is no replacement.
+  called, since `0.0.3`. There is no replacement.
 
 ## Deprecated
 
@@ -103,7 +103,7 @@
   `wranglr::simdata` and after `library(wranglr)`. The internal
   `register_s3_method()` helper is removed with them.
 * The README and the main vignette no longer call `imputeNAs()` (renamed
-  `impute_median()` in 0.0.3, so they failed) or show the deprecated annotation
+  `impute_median()` in `0.0.3`, so they failed) or show the deprecated annotation
   functions.
 * Removed the unused internal `add_seq()`, which was only a copy of the helpr
   function of the same name.
