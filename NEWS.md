@@ -22,6 +22,11 @@
   `withr::with_seed()` and failed when it was not installed. It is loaded on
   first use, not at `library(wranglr)`.
 
+## Maintenance
+
+* Removed unreachable code after the `stop()` of the `matrix` method of
+  `center_scale()`; the method still gives the same error.
+
 # wranglr 0.0.3
 
 ## Breaking changes
