@@ -92,6 +92,40 @@ test_that("`fit_norm_mle()` ignores NAs via `.prep_fit()`", {
   expect_false(is.na(fit$mean))
 })
 
+test_that("`fit_norm_mle()` is the closed form: mean and biased sd", {
+  withr::with_seed(2, x <- rnorm(40L, mean = 3, sd = 4))
+  fit <- fit_norm_mle(x)
+  expect_equal(fit$mean, mean(x))
+  expect_equal(fit$sd, sqrt(mean((x - mean(x))^2)))
+  expect_equal(fit$estimate, sum(dnorm(x, mean(x), fit$sd, log = TRUE)))
+  expect_true(fit$converged)
+})
+
+test_that("`fit_norm_mle()` handles a zero or negative mean", {
+  # the optimizer bounded the mean at >= 1e-06: a mean of -5 gave 1e-06
+  withr::with_seed(1, x <- rnorm(200L, mean = -5, sd = 2))
+  fit <- fit_norm_mle(x)
+  expect_equal(fit$mean, mean(x))
+  expect_lt(fit$mean, -4)
+  withr::with_seed(1, x0 <- rnorm(200L, mean = 0, sd = 2))
+  expect_equal(fit_norm_mle(x0)$mean, mean(x0))
+})
+
+test_that("`impute_missing()` imputes around a negative mean", {
+  withr::with_seed(1, {
+    x <- rnorm(200L, mean = -5, sd = 2)
+    x[1:50] <- NA_real_
+  })
+  y <- impute_missing(x, distr = "norm")
+  expect_equal(mean(y[1:50]), -5, tolerance = 0.1)   # was near 0
+  expect_equal(sd(y[1:50]), 2, tolerance = 0.3)
+  expect_equal(y[-(1:50)], x[-(1:50)])
+})
+
+test_that("`impute_missing()` of constant data imputes that constant", {
+  x <- c(rep(3, 12L), NA, NA)
+  expect_equal(impute_missing(x, distr = "norm"), rep(3, 14L))
+})
 
 # fit_gamma_mle() -----
 test_that("`fit_gamma_mle()` recovers known parameters", {

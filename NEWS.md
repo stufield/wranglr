@@ -22,6 +22,14 @@
   `withr::with_seed()` and failed when it was not installed. It is loaded on
   first use, not at `library(wranglr)`.
 
+## Minor improvements and fixes
+
+* `impute_missing(distr = "norm")` now imputes around the correct mean for data
+  with a negative mean. The normal fit was bounded to a positive mean, so it
+  returned a mean of `1e-06` and imputed values around 0. The fit now uses the
+  closed form of the maximum likelihood estimate (the sample mean and the
+  divide by `n` standard deviation) in place of `optim()`.
+
 ## Maintenance
 
 * Removed unreachable code after the `stop()` of the `matrix` method of

@@ -213,22 +213,20 @@ fit_gamma_mle <- function(x) {
 #' @importFrom stats dnorm optim sd
 #' @noRd
 fit_norm_mle <- function(x) {
-  x <- .prep_fit(x)
-  start <- c(mean = mean(x), sd = sd(x))
-  nloglik <- function(pars, data) { # negative log-likelihood
-    -sum(dnorm(x = data, mean = pars["mean"],
-               sd = pars["sd"], log = TRUE))
-  }
-  fit <- optim(par = start, fn = nloglik, data = x,
-               method = "L-BFGS-B",
-               lower = c(mean = 1e-06, sd = 1e-06))
+  x  <- .prep_fit(x)
+  # The normal MLE has a closed form: the sample mean and the *biased* (divide
+  # by n) standard deviation. It used `optim()` with `lower = c(mean = 1e-06,
+  # ...)`, which bounded the mean to be positive: for data with a negative
+  # mean the fitted mean was 1e-06, and `impute_missing()` imputed around 0.
+  mu <- mean(x)
+  s  <- sqrt(mean((x - mu)^2))
   tibble(
     method    = "MaxLik",
     estimator = "-logLikelihood",
-    estimate  = -fit$value,
-    mean      = fit$par[["mean"]],
-    sd        = fit$par[["sd"]],
-    converged = fit$convergence == 0
+    estimate  = sum(dnorm(x, mean = mu, sd = s, log = TRUE)),
+    mean      = mu,
+    sd        = s,
+    converged = TRUE      # closed form; there is no iteration to fail
   )
 }
 
