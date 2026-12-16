@@ -177,7 +177,7 @@ test_that("`fit_beta_mle()` trims exact 0 and 1 endpoints", {
 
 # .prep_fit() -----
 test_that("`.prep_fit()` requires at least 10 observations", {
-  expect_error( .prep_fit(1:9), "length\\(x\\) >= 10 is not TRUE" )
+  expect_error(.prep_fit(1:9), "At least 10 values are needed", fixed = TRUE)
   expect_silent(.prep_fit(1:10))
 })
 
@@ -203,4 +203,42 @@ test_that("`.get_dist_params()` pulls the correct fields per distr", {
                list(shape = 1, rate = 2))
   expect_equal(.get_dist_params(fit_b, "beta"),
                list(shape1 = 1, shape2 = 2))
+})
+
+# input checks -----
+test_that("the fits need 10 values, and at least 2 of them observed", {
+  expect_error(impute_missing(c(1, 2, 3, NA)), "At least 10 values are needed",
+               fixed = TRUE)
+  for ( f in list(fit_norm_mle, fit_gamma_mle, fit_beta_mle) ) {
+    expect_error(f(1:5), "At least 10 values are needed", fixed = TRUE)
+  }
+  # the check passed for 12 `NA` and the fit gave `NaN`
+  msg <- "At least 2 non-missing values are needed"
+  expect_error(impute_missing(rep(NA_real_, 12L)), msg, fixed = TRUE)
+  expect_error(impute_missing(c(1, rep(NA_real_, 11L))), msg, fixed = TRUE)
+  expect_no_error(impute_missing(c(1, 2, rep(NA_real_, 10L))))
+})
+
+test_that("10 values with some missing is enough, as in the documented example", {
+  withr::with_seed(1, x <- rnorm(10L, mean = 10, sd = 5))
+  x[c(2L, 7L)] <- NA_real_
+  expect_no_error(y <- impute_missing(x))
+  expect_false(anyNA(y))
+})
+
+test_that("values outside the support of the distribution are an error", {
+  # used to fail in `optim()`: "L-BFGS-B needs finite values of 'fn'"
+  x <- c(-1, withr::with_seed(1, rgamma(20L, 2)), NA)
+  expect_error(impute_missing(x, "gamma"), "must be non-negative", fixed = TRUE)
+  y <- c(withr::with_seed(1, runif(20L, 1, 2)), NA)
+  expect_error(impute_missing(y, "beta"), "must be in [0, 1]", fixed = TRUE)
+  # the same data are fine for the normal
+  expect_no_error(impute_missing(x, "norm"))
+})
+
+test_that("`impute_missing()` returns a double, integer input included", {
+  x <- c(1:19, NA)
+  y <- impute_missing(x)
+  expect_type(y, "double")
+  expect_equal(y[1:19], as.numeric(1:19))
 })

@@ -184,14 +184,30 @@ impute_missing.numeric <- function(x, distr = "norm", seed = 123) {
 }
 
 .prep_fit <- function(x) {
-  stopifnot(length(x) >= 10)
-  x[!is.na(x)]
+  # The 10 is for the *length* of `x`, `NA` included, as it always was (the
+  # documented example fits 10 values, 2 of them missing). But the fit also
+  # needs a spread, so at least 2 must be observed: a vector of `NA` passed the
+  # check above and was fitted to `NaN`.
+  if ( length(x) < 10L ) {
+    stop("At least 10 values are needed to fit a distribution, not ",
+         value(length(x)), ".", call. = FALSE)
+  }
+  x <- x[!is.na(x)]
+  if ( length(x) < 2L ) {
+    stop("At least 2 non-missing values are needed to fit a distribution, not ",
+         value(length(x)), ".", call. = FALSE)
+  }
+  x
 }
 
 #' @importFrom stats dgamma optim var
 #' @noRd
 fit_gamma_mle <- function(x) {
   x <- .prep_fit(x)
+  # outside the support, `optim()` failed with "L-BFGS-B needs finite values"
+  if ( any(x < 0) ) {
+    stop("`x` must be non-negative for `distr = \"gamma\"`.", call. = FALSE)
+  }
   x[x == 0] <- 1e-04   # trim extreme values for fit
   # Method-of-moments starting values (closed form for gamma)
   #   mean = shape / rate  →  shape = mean^2 / var
@@ -243,6 +259,9 @@ fit_norm_mle <- function(x) {
 #' @noRd
 fit_beta_mle <- function(x) {
   x  <- .prep_fit(x)
+  if ( any(x < 0 | x > 1) ) {
+    stop("`x` must be in [0, 1] for `distr = \"beta\"`.", call. = FALSE)
+  }
   x[x == 0] <- 1e-04   # trim extreme values for fit
   x[x == 1] <- 1 - 1e-4
   mu <- mean(x)

@@ -24,6 +24,18 @@
 
 ## Minor improvements and fixes
 
+* `calc_cv()` now errors with a clear message unless `x` is a non-empty list of
+  non-empty numeric vectors with at least 2 values in total. A plain vector was
+  treated as groups of 1 value and gave an `Intra` of 0; other input failed in
+  `*` or gave `NaN`.
+* `impute_missing()` now needs at least 2 observed values to fit, so a vector of
+  `NA` no longer gives `NaN` values (the check of 10 values counted the `NA`,
+  and still does). Data outside the support of the distribution (a negative
+  value for `"gamma"`, a value outside [0, 1] for `"beta"`) now gives a clear
+  error in place of "L-BFGS-B needs finite values of 'fn'".
+* `rebalance()` now says that `var` must have exactly 2 distinct values (a
+  missing value counts as one) in place of "length(unique(spl_vec)) == 2L is not
+  TRUE".
 * `get_recipe_params()` now gives the "Method not implemented" error when
   `param` is not a single `"scale"` or `"center"`, in place of "the condition has
   length > 1". `param` is still required; the unreachable default
