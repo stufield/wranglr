@@ -119,3 +119,16 @@ test_that("`cast_numeric()` of an empty data frame and non-syntactic names", {
   df <- data.frame(`a b` = "1", check.names = FALSE)
   expect_named(cast_numeric(df), "a b")
 })
+
+test_that("`cast_numeric()` default method is `as.numeric()`", {
+  expect_equal(cast_numeric(NULL), numeric(0))
+  expect_equal(cast_numeric(as.difftime(5, units = "secs")), 5)
+  expect_equal(cast_numeric(1 + 0i), 1)
+})
+
+test_that("`cast_numeric()` numeric and integer vectors are returned as is", {
+  expect_identical(cast_numeric(c(1.5, NA)), c(1.5, NA))
+  expect_identical(cast_numeric(1:3), 1:3)
+  m <- matrix(c(1.5, 2), 1L)
+  expect_identical(cast_numeric(m), m)
+})

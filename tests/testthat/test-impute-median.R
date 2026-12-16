@@ -95,3 +95,9 @@ test_that("the `impute_median()` matrix method is correct", {
   expect_equal(sum(y), 5050)                 # post-impute
   expect_equal(diag(y), c(6, 16, 26, 36, 46, 55, 65, 75, 85, 95))  # check diag
 })
+
+test_that("the `impute_median()` default method errors for other classes", {
+  expect_error(impute_median(list(1, NA)), "Couldn't find a S3 method",
+               fixed = TRUE)
+  expect_error(impute_median(NULL), "'NULL'", fixed = TRUE)
+})

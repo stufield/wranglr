@@ -223,3 +223,77 @@ test_that("a recipe of one feature is created and baked", {
   baked <- bake_recipe(rcp, data)
   expect_equal(baked$seq.1212.1, as.vector(scale(data$seq.1212.1)))
 })
+
+# errors and checks ----
+test_that("`center_scale()` errors for a bad `par_tbl`", {
+  msg <- "Please check the `par_tbl` passed to `center_scale()`."
+  expect_error(center_scale(data, par_tbl = data.frame(feature = "foo")), msg,
+               fixed = TRUE)                                 # not a tibble
+  expect_error(center_scale(data, par_tbl = tibble::tibble(means = 1)), msg,
+               fixed = TRUE)                                 # no `feature`
+  expect_error(center_scale(data, par_tbl = tibble::tibble(feature = "foo")), msg,
+               fixed = TRUE)                                 # no means or sds
+  expect_error(
+    center_scale(data, par_tbl = tibble::tibble(feature = "foo", means = "a")),
+    msg, fixed = TRUE                                        # not a double
+  )
+})
+
+test_that("`.check_par_tbl()` accepts means or sds, as a tibble with `feature`", {
+  expect_true(.check_par_tbl(tibble::tibble(feature = "a", means = 1)))
+  expect_true(.check_par_tbl(tibble::tibble(feature = "a", sds = 1)))
+  expect_true(.check_par_tbl(tibble::tibble(feature = "a", means = 1, sds = 2)))
+  expect_false(.check_par_tbl(tibble::tibble(feature = "a", means = 1L)))
+  expect_false(.check_par_tbl(NULL))
+})
+
+test_that("`center_scale()` has no method for other classes", {
+  expect_error(center_scale(1:3), "No S3 method could be found for class",
+               fixed = TRUE)
+  expect_error(center_scale(list(1)), "'list'", fixed = TRUE)
+})
+
+test_that("`center_scale()` needs at least one of `center` and `scale`", {
+  expect_error(center_scale(data, feat = feats, center = FALSE, scale = FALSE),
+               "At least 1 of 'center' or 'scale' must be `TRUE`.", fixed = TRUE)
+})
+
+test_that("`is_center_scaled()` checks the class and a valid `par_tbl`", {
+  expect_true(is_center_scaled(cs))
+  expect_false(is_center_scaled(data))
+  bad <- cs
+  attr(bad, "par_tbl") <- NULL
+  expect_false(is_center_scaled(bad))
+  attr(bad, "par_tbl") <- tibble::tibble(feature = "x")   # invalid
+  expect_false(is_center_scaled(bad))
+})
+
+test_that("`undo_center_scale()` errors if the stored flags are inconsistent", {
+  bad <- cs
+  attr(bad, "center_lgl") <- FALSE
+  attr(bad, "scale_lgl")  <- FALSE
+  expect_error(undo_center_scale(bad), "The `par_tbl` attribute is wrong",
+               fixed = TRUE)
+  expect_error(undo_center_scale(data), "Must perform `undo` on previously",
+               fixed = TRUE)
+})
+
+test_that("`center_scale()` accepts a `par_tbl` in a different order", {
+  tbl <- attr(cs, "par_tbl")
+  rev_tbl <- tbl[rev(seq_len(nrow(tbl))), ]
+  expect_equal(center_scale(data, par_tbl = rev_tbl), center_scale(data, par_tbl = tbl),
+               ignore_attr = "par_tbl")
+})
+
+# feature_matrix(): soma_adat ----
+test_that("`feature_matrix()` of a `soma_adat` takes the analytes only", {
+  adat <- structure(
+    data.frame(id = c("a", "b"), seq.1212.1 = c(1.5, 2.5), seq.2929.5 = c(3, 4),
+               foo = c(9, 9)),
+    class = c("soma_adat", "data.frame")
+  )
+  m <- feature_matrix(adat)
+  expect_true(is.matrix(m))
+  expect_equal(colnames(m), c("seq.1212.1", "seq.2929.5"))   # not `foo`
+  expect_equal(unname(m[, 1L]), c(1.5, 2.5))
+})

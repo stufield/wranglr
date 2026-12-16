@@ -99,3 +99,20 @@ test_that("tibbles and row names are kept", {
   expect_s3_class(tb, "tbl_df")
   expect_equal(tb$x, c(2, 4))
 })
+
+# `.transform()` ----
+test_that("`.transform()` scales columns (dim 2) or rows (dim 1)", {
+  m <- matrix(1:6, nrow = 2L)
+  expect_equal(.transform(m, c(1, 10, 100)), t(t(m) * c(1, 10, 100)))
+  expect_equal(.transform(m, c(2, 3), dim = 1L), m * c(2, 3))
+  expect_equal(.transform(data.frame(a = 1:2, b = 3:4), c(10, 1)),
+               matrix(c(10, 20, 3, 4), 2L, dimnames = list(NULL, c("a", "b"))))
+})
+
+test_that("`.transform()` checks `v` against the dimension", {
+  m <- matrix(1:6, nrow = 2L)
+  expect_error(.transform(m, c(1, 2)), "length(v) == ncol(x)", fixed = TRUE)
+  expect_error(.transform(m, c(1, 2, 3), dim = 1L), "length(v) == nrow(x)",
+               fixed = TRUE)
+  expect_error(.transform(m, 1, dim = 3L), "dim %in% 1:2L", fixed = TRUE)
+})
