@@ -88,6 +88,12 @@
 
 ## Maintenance
 
+* Removed the `.onLoad()` hook. It registered the internal `.get_indices()`
+  methods, which is not needed because they are defined in the package
+  namespace, where S3 dispatch finds them. It also copied `simdata` into the
+  namespace; `simdata` is lazy-loaded data and is still available as
+  `wranglr::simdata` and after `library(wranglr)`. The internal
+  `register_s3_method()` helper is removed with them.
 * The README and the main vignette no longer call `imputeNAs()` (renamed
   `impute_median()` in 0.0.3, so they failed) or show the deprecated annotation
   functions.
