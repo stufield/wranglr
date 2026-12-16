@@ -1,6 +1,10 @@
 # wranglr (development version)
 
-*
+## Dependencies
+
+* **withr** is now in `Imports`; `impute_missing()` calls
+  `withr::with_seed()` and failed when it was not installed. It is loaded on
+  first use, not at `library(wranglr)`.
 
 # wranglr 0.0.3
 
