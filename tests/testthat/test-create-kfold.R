@@ -636,3 +636,16 @@ test_that("`is.k_split()` returns expected results", {
   expect_true(is.k_split(split_obj))
   expect_false(is.k_split(unclass(split_obj)))
 })
+
+test_that("`k` cannot exceed the number of rows of `data`", {
+  # it was "Tibble columns must have compatible sizes"
+  df <- data.frame(a = 1:6, b = letters[1:6])
+  msg <- "cannot be greater than the number of rows"
+  expect_error(create_kfold(df, k = 7L), msg, fixed = TRUE)
+  expect_error(create_kfold(df[0, , drop = FALSE], k = 3L), msg, fixed = TRUE)
+  expect_error(create_kfold(df, k = 100), msg, fixed = TRUE)
+  # k equal to the number of rows is leave-one-out
+  loo <- create_kfold(df, k = 6L)
+  expect_equal(nrow(loo$splits), 6L)
+  expect_true(all(lengths(lapply(assessment(loo), nrow)) == 1L))
+})
