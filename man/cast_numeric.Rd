@@ -6,6 +6,8 @@
 \alias{cast_numeric.factor}
 \alias{cast_numeric.integer}
 \alias{cast_numeric.logical}
+\alias{cast_numeric.Date}
+\alias{cast_numeric.POSIXt}
 \alias{cast_numeric.list}
 \alias{cast_numeric.data.frame}
 \title{Convert Table Entries to Numeric}
@@ -19,6 +21,10 @@ cast_numeric(x, ...)
 \method{cast_numeric}{integer}(x, ...)
 
 \method{cast_numeric}{logical}(x, ...)
+
+\method{cast_numeric}{Date}(x, ...)
+
+\method{cast_numeric}{POSIXt}(x, ...)
 
 \method{cast_numeric}{list}(x, ..., coerce_factor = TRUE)
 
@@ -49,6 +55,7 @@ apply during conversion:
 \item integers are \emph{never} converted
 \item logical vectors \emph{always} converted to \code{0} or \code{1}
 \item factors are \emph{optionally} converted to numeric
+\item dates and date-times (\code{Date}, \code{POSIXct}) are \emph{never} converted
 }
 }
 \examples{

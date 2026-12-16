@@ -10,6 +10,7 @@
 #'     \item integers are *never* converted
 #'     \item logical vectors *always* converted to `0` or `1`
 #'     \item factors are *optionally* converted to numeric
+#'     \item dates and date-times (`Date`, `POSIXct`) are *never* converted
 #'   }
 #'
 #' @param x An object for S3 dispatch. Usually a character,
@@ -92,6 +93,18 @@ cast_numeric.logical <- function(x, ...) {
 
 #' @rdname cast_numeric
 #' @export
+cast_numeric.Date <- function(x, ...) {
+  x
+}
+
+#' @rdname cast_numeric
+#' @export
+cast_numeric.POSIXt <- function(x, ...) {
+  x
+}
+
+#' @rdname cast_numeric
+#' @export
 cast_numeric.list <- function(x, ..., coerce_factor = TRUE) {
   lapply(x, cast_numeric, coerce_factor = coerce_factor)
 }
@@ -99,7 +112,9 @@ cast_numeric.list <- function(x, ..., coerce_factor = TRUE) {
 #' @rdname cast_numeric
 #' @export
 cast_numeric.data.frame <- function(x, ..., coerce_factor = TRUE) {
-  lapply(x, cast_numeric, coerce_factor = coerce_factor) |>
-    data.frame(check.rows = FALSE, check.names = FALSE) |>
-    structure(class = class(x))   # preserve class
+  # replace the columns in place: `data.frame(lapply(...))` rebuilt the data
+  # frame, so the row names were lost (and any other attributes) and only the
+  # class was put back
+  x[] <- lapply(x, cast_numeric, coerce_factor = coerce_factor)
+  x
 }
