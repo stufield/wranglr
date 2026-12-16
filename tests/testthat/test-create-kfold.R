@@ -649,3 +649,18 @@ test_that("`k` cannot exceed the number of rows of `data`", {
   expect_equal(nrow(loo$splits), 6L)
   expect_true(all(lengths(lapply(assessment(loo), nrow)) == 1L))
 })
+
+test_that("`analysis()` and `assessment()` keep a 1-column data frame", {
+  # `data[rows, ]` dropped it to a vector
+  one <- data.frame(a = 1:8)
+  kf  <- withr::with_seed(1, create_kfold(one, k = 4L))
+  for ( fun in list(analysis, assessment) ) {
+    all <- fun(kf)
+    expect_true(all(vapply(all, is.data.frame, NA)))
+    expect_true(is.data.frame(fun(kf, 1L)[[1L]]))
+  }
+  expect_equal(nrow(assessment(kf, 1L)[[1L]]), 2L)
+  expect_equal(nrow(analysis(kf, 1L)[[1L]]), 6L)
+  # the two parts of a split are complementary
+  expect_equal(sort(c(analysis(kf, 2L)[[1L]]$a, assessment(kf, 2L)[[1L]]$a)), 1:8)
+})

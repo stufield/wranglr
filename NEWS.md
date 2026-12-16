@@ -24,6 +24,8 @@
 
 ## Minor improvements and fixes
 
+* `analysis()` and `assessment()` now return data frames for data with a single
+  column; they returned vectors.
 * `create_kfold()` now errors with a clear message if `k` is greater than the
   number of rows of `data` (it gave "Tibble columns must have compatible
   sizes").
