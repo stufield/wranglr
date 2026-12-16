@@ -125,3 +125,54 @@ test_that("`is_center_scaled()` unit test", {
   expect_true(is_center_scaled(cs))
   expect_false(is_center_scaled(data))
 })
+
+# center only / scale only ----
+test_that("`center_scale()` of only one step is undone by `undo_center_scale()`", {
+  # both columns of `par_tbl` were reset to 0 and 1 if either step was off,
+  # including the one just applied, so the undo did nothing
+  for ( opt in list(c(TRUE, FALSE), c(FALSE, TRUE), c(TRUE, TRUE)) ) {
+    cs1  <- center_scale(data, feat = feats, center = opt[1L], scale = opt[2L])
+    undo <- undo_center_scale(cs1)
+    expect_equal(undo, data, ignore_attr = TRUE, info = paste(opt, collapse = " "))
+  }
+})
+
+test_that("`center_scale()` centering only subtracts the means", {
+  cs1 <- center_scale(data, feat = feats, center = TRUE, scale = FALSE)
+  expect_equal(unname(colMeans(cs1[, feats])), rep(0, 3L), tolerance = 1e-10)
+  expect_equal(cs1$seq.1212.1, data$seq.1212.1 - mean(data$seq.1212.1))
+  # the spread is untouched
+  expect_equal(sd(cs1$seq.1212.1), sd(data$seq.1212.1))
+})
+
+test_that("`center_scale()` scaling only divides by the sds", {
+  cs1 <- center_scale(data, feat = feats, center = FALSE, scale = TRUE)
+  expect_equal(cs1$seq.1212.1, data$seq.1212.1 / sd(data$seq.1212.1))
+  expect_equal(sd(cs1$seq.1212.1), 1)
+})
+
+test_that("only the step that is *not* applied is neutral in `par_tbl`", {
+  tbl <- attr(center_scale(data, feat = feats, scale = FALSE), "par_tbl")
+  expect_equal(tbl$sds, rep(1, 3L))                       # not applied
+  expect_equal(tbl$means, unname(colMeans(data[, feats])))   # applied; kept
+  tbl <- attr(center_scale(data, feat = feats, center = FALSE), "par_tbl")
+  expect_equal(tbl$means, rep(0, 3L))                      # not applied
+  expect_equal(tbl$sds, unname(apply(data[, feats], 2L, sd)))
+})
+
+test_that("a user `par_tbl` with only the column that is used works", {
+  pt <- tibble::tibble(feature = feats[1:2], means = c(1000, 2000))
+  out <- center_scale(data, par_tbl = pt, scale = FALSE)
+  expect_equal(out$seq.1212.1, data$seq.1212.1 - 1000)
+  expect_equal(attr(out, "par_tbl")$sds, c(1, 1))
+  pt2 <- tibble::tibble(feature = feats[1:2], sds = c(10, 20))
+  out <- center_scale(data, par_tbl = pt2, center = FALSE)
+  expect_equal(out$seq.2929.5, data$seq.2929.5 / 20)
+})
+
+test_that("a baked recipe with only centering can be undone", {
+  rcp   <- create_recipe(data, feat = feats[1:2], log10 = FALSE, scale = FALSE)
+  baked <- bake_recipe(rcp, data)
+  expect_equal(baked$seq.1212.1, data$seq.1212.1 - mean(data$seq.1212.1))
+  expect_equal(undo_center_scale(baked), data, ignore_attr = TRUE)
+})
