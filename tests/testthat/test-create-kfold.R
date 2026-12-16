@@ -664,3 +664,22 @@ test_that("`analysis()` and `assessment()` keep a 1-column data frame", {
   # the two parts of a split are complementary
   expect_equal(sort(c(analysis(kf, 2L)[[1L]]$a, assessment(kf, 2L)[[1L]]$a)), 1:8)
 })
+
+test_that("`breaks` must be a named list, and name columns of `data`", {
+  df <- data.frame(a = 1:40, g = rep(c("x", "y"), 20L))
+  expect_error(create_kfold(df, k = 2L, breaks = list(4)),
+               "`breaks` must be a *named* list.", fixed = TRUE)
+  expect_error(create_kfold(df, k = 2L, breaks = list(nope = 3)),
+               "Unable to retrieve stratification variable(s)", fixed = TRUE)
+  expect_error(create_kfold(df, k = 2L, breaks = 3),
+               "`breaks` must be `NULL` or a list of length 1 or 2.", fixed = TRUE)
+  expect_error(create_kfold(list(a = 1), k = 1L), "`data` must be a `data.frame`.",
+               fixed = TRUE)
+})
+
+test_that("`.get_indices()` has no method for other classes", {
+  expect_error(.get_indices(c(TRUE, FALSE), k = 2L),
+               "Unable to dispatch on `x` with unexpected class: 'logical'",
+               fixed = TRUE)
+  expect_error(.get_indices(NULL, k = 2L), "'NULL'", fixed = TRUE)
+})
