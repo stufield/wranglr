@@ -28,8 +28,9 @@ There are two imputation strategies:
 Imputing with the median is typically performed for
 numeric vectors, however methods also exist for:
 \itemize{
-\item the \code{factor} method imputes to the most common factor level.
-\item the \code{character} method imputes to the most common string
+\item the \code{factor} and \code{character} methods impute with a random draw of the
+existing values, weighted by how common each is (so set a seed for
+reproducible results).
 }
 
 Imputing missing values from an estimated distribution is

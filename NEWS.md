@@ -24,6 +24,13 @@
 
 ## Minor improvements and fixes
 
+* `impute_median()` for `character` and `factor` now draws values with the
+  correct weights. The sampling weights were in a different order from the
+  values, so a value making up 90% of the data was drawn about 10% of the time.
+  It also no longer fails when there are more missing values than distinct
+  values, and gives a clear error if every value is missing. Results for a given
+  seed change. The help page now says these methods draw at random; it said they
+  impute "the most common" value.
 * `match_samples()` now works when the data have a column named `x` or `y`
   (it failed with "subscript out of bounds"), and when `idcol` is not a valid R
   name, such as `"Sample Id"` (a syntax error before).

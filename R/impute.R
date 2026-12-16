@@ -28,8 +28,9 @@ NULL
 #'
 #' Imputing with the median is typically performed for
 #'   numeric vectors, however methods also exist for:
-#'   * the `factor` method imputes to the most common factor level.
-#'   * the `character` method imputes to the most common string
+#'   * the `factor` and `character` methods impute with a random draw of the
+#'     existing values, weighted by how common each is (so set a seed for
+#'     reproducible results).
 #'
 #' @rdname impute
 #' @export
@@ -52,8 +53,16 @@ impute_median.character <- function(x) {
   if ( length(nas) == 0L ) {
     return(x)
   }
-  repl <- sample(na.omit(unique(x)), length(nas), prob = prop.table(table(x)))
-  x[nas] <- repl
+  # A random draw, weighted by how common each value is. `prob` was in the
+  # sorted order of `table(x)` but the values were in the order of `unique(x)`,
+  # so the weights belonged to the wrong values (a 90% value was drawn ~10% of
+  # the time). Drawing with replacement also fixes "cannot take a sample larger
+  # than the population" when there are more `NA`s than distinct values.
+  counts <- table(x)
+  if ( length(counts) == 0L ) {
+    stop("Cannot impute: `x` has no non-missing values.", call. = FALSE)
+  }
+  x[nas] <- sample(names(counts), length(nas), replace = TRUE, prob = counts)
   x
 }
 
