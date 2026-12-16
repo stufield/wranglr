@@ -30,6 +30,11 @@
   nothing. Only the step that is not applied is now set to 0 (means) or 1 (sds).
   A `par_tbl` that lacks the column of the step that is not applied now works;
   it was an error.
+* `scale_features()` no longer warns "Missing scalar value" for non-numeric
+  columns, and no longer fails when `scale_vec` has a value named for a
+  non-numeric column (it is ignored, with the "extra scaling values" warning).
+  It also now errors if `scale_vec` has no names; the check said "named" but
+  only tested for numeric.
 * `impute_missing(distr = "norm")` now imputes around the correct mean for data
   with a negative mean. The normal fit was bounded to a positive mean, so it
   returned a mean of `1e-06` and imputed values around 0. The fit now uses the

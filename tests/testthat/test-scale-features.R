@@ -59,3 +59,43 @@ test_that("no matches returns identical object, with a warning", {
   )
   expect_equal(data, new)
 })
+
+# Non-numeric columns and bad `scale_vec` ----
+test_that("non-numeric columns are not 'missing scalars'", {
+  # every column was a "feature": a character column gave a spurious warning
+  d <- data.frame(id = c("a", "b"), x = 1:2, y = 3:4)
+  expect_no_warning(new <- scale_features(d, c(x = 2, y = 10)))
+  expect_equal(new, data.frame(id = c("a", "b"), x = c(2, 4), y = c(30, 40)))
+  expect_equal(new$id, d$id)
+})
+
+test_that("a scalar for a non-numeric column is ignored with the 'extra' warning", {
+  d <- data.frame(id = c("a", "b"), x = 1:2)
+  # used to fail with "non-numeric argument to binary operator"
+  expect_warning(
+    new <- scale_features(d, c(x = 2, id = 5)),
+    "There are extra scaling values (1) in the reference.",
+    fixed = TRUE
+  )
+  expect_equal(new$x, c(2, 4))
+  expect_equal(new$id, d$id)
+})
+
+test_that("`scale_vec` must be a named numeric vector", {
+  msg <- "`scale_vec` must be a named numeric vector."
+  d <- data.frame(x = 1:2)
+  expect_error(scale_features(d, c(2, 10)), msg, fixed = TRUE)   # unnamed
+  expect_error(scale_features(d, NULL), msg, fixed = TRUE)
+  expect_error(scale_features(d, c(x = "2")), msg, fixed = TRUE)
+  expect_error(scale_features(d, setNames(2, NA_character_)), msg, fixed = TRUE)
+  expect_error(scale_features(1:3, c(x = 2)), "must be a `data.frame`",
+               fixed = TRUE)
+})
+
+test_that("tibbles and row names are kept", {
+  d <- data.frame(x = 1:2, row.names = c("r1", "r2"))
+  expect_equal(rownames(scale_features(d, c(x = 2))), c("r1", "r2"))
+  tb <- scale_features(tibble::tibble(id = c("a", "b"), x = 1:2), c(x = 2))
+  expect_s3_class(tb, "tbl_df")
+  expect_equal(tb$x, c(2, 4))
+})
