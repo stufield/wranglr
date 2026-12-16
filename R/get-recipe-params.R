@@ -57,7 +57,8 @@ get_recipe_params.recipe <- function(recipe, param) {
 
   rec_step <- steps[[paste0("step_", param)]]
   if ( is.null(rec_step) ) {
-    warning("'recipe' has no '", param, "' step. Returning NULL.", call. = FALSE)
+    warning("`recipe` has no ", value(param), " step. Returning NULL.",
+            call. = FALSE)
     return(NULL)
   }
 
