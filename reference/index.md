@@ -43,38 +43,25 @@ Functions to transform data `R` objects.
 - [`impute_median()`](https://stufield.github.io/wranglr/reference/impute.md)
   [`impute_missing()`](https://stufield.github.io/wranglr/reference/impute.md)
   : Impute Missing Values
-
 - [`impute_outliers()`](https://stufield.github.io/wranglr/reference/impute_outliers.md)
   : Impute Outlier Values
-
-- [`impute_predictors()`](https://stufield.github.io/wranglr/reference/impute_predictors.md)
-  :
-
-  Impute Predictor Variables **\[deprecated\]**
-
 - [`center_scale()`](https://stufield.github.io/wranglr/reference/center_scale.md)
   [`is_center_scaled()`](https://stufield.github.io/wranglr/reference/center_scale.md)
   [`undo_center_scale()`](https://stufield.github.io/wranglr/reference/center_scale.md)
   : Center and/or Scale Data
-
 - [`cast_numeric()`](https://stufield.github.io/wranglr/reference/cast_numeric.md)
   : Convert Table Entries to Numeric
-
 - [`create_recipe()`](https://stufield.github.io/wranglr/reference/create_recipe.md)
   [`bake_recipe()`](https://stufield.github.io/wranglr/reference/create_recipe.md)
   [`is.baked()`](https://stufield.github.io/wranglr/reference/create_recipe.md)
   [`convert_recipe()`](https://stufield.github.io/wranglr/reference/create_recipe.md)
   : Pre-processing Analysis Data
-
 - [`get_recipe_params()`](https://stufield.github.io/wranglr/reference/get_recipe_params.md)
   : Get Parameters From A Recipe
-
 - [`scale_features()`](https://stufield.github.io/wranglr/reference/scale_features.md)
   : Scale/transform Features (variables)
-
 - [`rebalance()`](https://stufield.github.io/wranglr/reference/rebalance.md)
   : Sampling for Class Imbalances
-
 - [`remove_outliers()`](https://stufield.github.io/wranglr/reference/remove_outliers.md)
   : Remove Statistical Outliers
 
@@ -87,7 +74,8 @@ annotations based on `SeqId`s.
   [`grep_anno()`](https://stufield.github.io/wranglr/reference/anno.md)
   [`seq_lookup()`](https://stufield.github.io/wranglr/reference/anno.md)
   [`seqify()`](https://stufield.github.io/wranglr/reference/anno.md) :
-  Protein Annotations
+
+  Protein Annotations **\[deprecated\]**
 
 ## Data
 

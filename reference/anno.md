@@ -1,4 +1,4 @@
-# Protein Annotations
+# Protein Annotations **\[deprecated\]**
 
 A group of functions that allow for the simple search and access of
 protein annotation information based on an internal lookup table.
@@ -79,6 +79,12 @@ way to generate a "time-capsuled" annotations table: 1. via
 - `seqify()`: converts to `wranglr_seq` object, primarily to dispatch
   the S3 print method during interactive use.
 
+## Deprecated
+
+All functions of this family were deprecated in wranglr 0.0.4 and will
+be removed in a future version. There is no replacement. Each call gives
+a deprecation warning, but still works.
+
 ## Author
 
 Stu Field
@@ -87,6 +93,7 @@ Stu Field
 
 ``` r
 get_anno()
+#> Warning: `get_anno()` was deprecated in `wranglr` '0.0.4' and will be removed in a future version.
 #> # A tibble: 11,083 × 44
 #>    SeqId    TargetFullName  EntrezGeneSymbol ApparentKdM UniProt SomaId
 #>    <chr>    <chr>           <chr>                  <dbl> <chr>   <chr> 
@@ -109,6 +116,7 @@ get_anno()
 #> #   `Lower 95% Normal Plasma (RFU)` <dbl>, …
 
 grep_anno("^MMP")     # match EntrezGeneSymbols
+#> Warning: `grep_anno()` was deprecated in `wranglr` '0.0.4' and will be removed in a future version.
 #> # A tibble: 24 × 44
 #>    SeqId    TargetFullName  EntrezGeneSymbol ApparentKdM UniProt SomaId
 #>    <chr>    <chr>           <chr>                  <dbl> <chr>   <chr> 
@@ -130,6 +138,7 @@ grep_anno("^MMP")     # match EntrezGeneSymbols
 #> #   `Correlation Plasma` <dbl>, `F-Statistic Plasma` <dbl>,
 #> #   `Lower 95% Normal Plasma (RFU)` <dbl>, …
 grep_anno("^29")      # match SeqId
+#> Warning: `grep_anno()` was deprecated in `wranglr` '0.0.4' and will be removed in a future version.
 #> # A tibble: 476 × 44
 #>    SeqId     TargetFullName EntrezGeneSymbol ApparentKdM UniProt SomaId
 #>    <chr>     <chr>          <chr>                  <dbl> <chr>   <chr> 
@@ -151,6 +160,7 @@ grep_anno("^29")      # match SeqId
 #> #   `Correlation Plasma` <dbl>, `F-Statistic Plasma` <dbl>,
 #> #   `Lower 95% Normal Plasma (RFU)` <dbl>, …
 grep_anno("^black")   # Blacklisted
+#> Warning: `grep_anno()` was deprecated in `wranglr` '0.0.4' and will be removed in a future version.
 #> # A tibble: 363 × 44
 #>    SeqId    TargetFullName  EntrezGeneSymbol ApparentKdM UniProt SomaId
 #>    <chr>    <chr>           <chr>                  <dbl> <chr>   <chr> 
@@ -177,6 +187,7 @@ svec
 #> [1] "seq.2981.9"  "seq.5073.30" "seq.4429.51" "seq.2447.7" 
 
 seq_lookup(svec)
+#> Warning: `seq_lookup()` was deprecated in `wranglr` '0.0.4' and will be removed in a future version.
 #> # A tibble: 4 × 9
 #>   seq     SeqId EntrezGeneSymbol Target TargetFullName Dilution UniProt
 #>   <chr>   <chr> <chr>            <chr>  <chr>          <chr>    <chr>  
@@ -188,10 +199,12 @@ seq_lookup(svec)
 
 # print method for class `wranglr_seq`
 seqify(svec) |> class()
+#> Warning: `seqify()` was deprecated in `wranglr` '0.0.4' and will be removed in a future version.
 #> [1] "wranglr_seq" "character"  
 
 # works with seq.xxxx.xx format
 seqify(svec)
+#> Warning: `seqify()` was deprecated in `wranglr` '0.0.4' and will be removed in a future version.
 #> ══ SeqId Lookup ═══════════════════════════════════════════════════════
 #>   SeqId-Feature     GeneID      Target                                           List     Reason   
 #> ───────────────────────────────────────────────────────────────────────
@@ -206,6 +219,7 @@ vec
 #> [1] "2981-9"  "5073-30" "4429-51" "2447-7" 
 
 seqify(vec)
+#> Warning: `seqify()` was deprecated in `wranglr` '0.0.4' and will be removed in a future version.
 #> ══ SeqId Lookup ═══════════════════════════════════════════════════════
 #>   SeqId-Feature     GeneID      Target                                           List     Reason   
 #> ───────────────────────────────────────────────────────────────────────

@@ -5,9 +5,9 @@ There are two imputation strategies:
 Imputing with the median is typically performed for numeric vectors,
 however methods also exist for:
 
-- the `factor` method imputes to the most common factor level.
-
-- the `character` method imputes to the most common string
+- the `factor` and `character` methods impute with a random draw of the
+  existing values, weighted by how common each is (so set a seed for
+  reproducible results).
 
 Imputing missing values from an estimated distribution is performed by
 fitting via Maximum Likelihood and estimating and parameters, followed
@@ -47,8 +47,7 @@ values replaced.
 [`median()`](https://rdrr.io/r/stats/median.html)
 
 Other impute:
-[`impute_outliers()`](https://stufield.github.io/wranglr/reference/impute_outliers.md),
-[`impute_predictors()`](https://stufield.github.io/wranglr/reference/impute_predictors.md)
+[`impute_outliers()`](https://stufield.github.io/wranglr/reference/impute_outliers.md)
 
 ## Author
 

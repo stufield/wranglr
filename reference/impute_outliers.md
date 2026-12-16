@@ -40,8 +40,7 @@ the \\3 \times \sigma\\ value of the Gaussian.
 [`helpr::get_outliers()`](https://stufield.github.io/helpr/reference/get_outliers.html)
 
 Other impute:
-[`impute`](https://stufield.github.io/wranglr/reference/impute.md),
-[`impute_predictors()`](https://stufield.github.io/wranglr/reference/impute_predictors.md)
+[`impute`](https://stufield.github.io/wranglr/reference/impute.md)
 
 ## Author
 

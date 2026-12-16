@@ -152,67 +152,12 @@ levels(bar$a)   # 1 level now
 
 ------------------------------------------------------------------------
 
-### Sequence IDs and Annotations
+### Sequence IDs and Annotations (deprecated)
 
-- `lookup_anno()`
-- [`seq_lookup()`](https://stufield.github.io/wranglr/reference/anno.md)
-- [`seqify()`](https://stufield.github.io/wranglr/reference/anno.md)
-
-``` r
-
-seqs <- withr::with_seed(101, sample(names(sample_df), 10))
-seqs
-#>  [1] "seq.4500.50" "seq.2654.19" "seq.4993.16" "seq.3074.6" 
-#>  [5] "seq.4721.54" "seq.3516.60" "seq.3194.36" "seq.3197.70"
-#>  [9] "seq.3448.13" "seq.4719.58"
-
-# NAs for those analytes dropped from menu
-seq_lookup(seqs)
-#> # A tibble: 10 × 9
-#>    seq    SeqId EntrezGeneSymbol Target TargetFullName Dilution UniProt
-#>    <chr>  <chr> <chr>            <chr>  <chr>          <chr>    <chr>  
-#>  1 seq.4… 4500… CLEC11A          SCGF-… Stem cell gro… 0.5%     Q9Y240 
-#>  2 seq.2… 2654… TNFRSF1A         TNF s… Tumor necrosi… 20%      P19438 
-#>  3 seq.4… 4993… GSTA3            GSTA3  Glutathione S… 20%      Q16772 
-#>  4 seq.3… 3074… LBP              LBP    Lipopolysacch… 0.005%   P18428 
-#>  5 seq.4… 4721… TFF3             TFF3   Trefoil facto… 0.5%     Q07654 
-#>  6 seq.3… 3516… CXCL12           SDF-1  Stromal cell-… 20%      P48061 
-#>  7 seq.3… 3194… GP6              GPVI   Platelet glyc… 0.5%     Q9HCN6 
-#>  8 seq.3… 3197… IDE              IDE    Insulin-degra… 20%      P14735 
-#>  9 seq.3… 3448… INSR             IR     Insulin recep… 20%      P06213 
-#> 10 seq.4… 4719… PDIA3            Prote… Protein disul… 0.5%     P30101 
-#> # ℹ 2 more variables: List <chr>, Reason <chr>
-
-seqify(seqs)
-#> ══ SeqId Lookup ═══════════════════════════════════════════════════════
-#>   SeqId-Feature     GeneID       Target                                                   List     Reason
-#> ───────────────────────────────────────────────────────────────────────
-#> ▶ seq.4500.50    ❯  CLEC11A   ❯  Stem cell growth factor-alpha                         ❯        ❯        
-#> ▶ seq.2654.19    ❯  TNFRSF1A  ❯  Tumor necrosis factor receptor superfamily member 1A  ❯        ❯        
-#> ▶ seq.4993.16    ❯  GSTA3     ❯  Glutathione S-transferase A3                          ❯        ❯        
-#> ▶ seq.3074.6     ❯  LBP       ❯  Lipopolysaccharide-binding protein                    ❯        ❯        
-#> ▶ seq.4721.54    ❯  TFF3      ❯  Trefoil factor 3                                      ❯        ❯        
-#> ▶ seq.3516.60    ❯  CXCL12    ❯  Stromal cell-derived factor 1                         ❯        ❯        
-#> ▶ seq.3194.36    ❯  GP6       ❯  Platelet glycoprotein VI                              ❯        ❯        
-#> ▶ seq.3197.70    ❯  IDE       ❯  Insulin-degrading enzyme                              ❯        ❯        
-#> ▶ seq.3448.13    ❯  INSR      ❯  Insulin receptor                                      ❯        ❯        
-#> ▶ seq.4719.58    ❯  PDIA3     ❯  Protein disulfide-isomerase A3                        ❯        ❯
-
-# Pass `tbl` containing annotations
-# to reconstitute those missing ones
-anno <- attr(sample_df, "anno")
-seq_lookup(seqs, tbl = anno)
-#> # A tibble: 10 × 5
-#>    seq         SeqId   EntrezGeneSymbol Target           TargetFullName
-#>    <chr>       <chr>   <chr>            <chr>            <chr>         
-#>  1 seq.4500.50 4500-50 CLEC11A          SCGF-alpha       Stem Cell Gro…
-#>  2 seq.2654.19 2654-19 TNFRSF1A         TNF sR-I         Tumor necrosi…
-#>  3 seq.4993.16 4993-16 GSTA3            GSTA3            Glutathione S…
-#>  4 seq.3074.6  3074-6  LBP              LBP              Lipopolysacch…
-#>  5 seq.4721.54 4721-54 TFF3             TFF3             Trefoil facto…
-#>  6 seq.3516.60 3516-60 CXCL12           SDF-1            Stromal cell-…
-#>  7 seq.3194.36 3194-36 GP6              GPVI             Platelet glyc…
-#>  8 seq.3197.70 3197-70 IDE              IDE              Insulin-degra…
-#>  9 seq.3448.13 3448-13 INSR             IR               Insulin recep…
-#> 10 seq.4719.58 4719-58 PDIA3            Protein disulfi… Protein disul…
-```
+The annotation functions
+[`get_anno()`](https://stufield.github.io/wranglr/reference/anno.md),
+[`grep_anno()`](https://stufield.github.io/wranglr/reference/anno.md),
+[`seq_lookup()`](https://stufield.github.io/wranglr/reference/anno.md),
+and [`seqify()`](https://stufield.github.io/wranglr/reference/anno.md)
+are deprecated as of wranglr 0.0.4 and will be removed in a future
+version. They still work, but each call gives a deprecation warning.
