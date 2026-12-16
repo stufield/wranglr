@@ -24,6 +24,8 @@
 
 ## Minor improvements and fixes
 
+* `bind_union()` and `bind_intersect()` now work for a single data frame; it was
+  split into its columns and gave "All `...` must be data frames!".
 * `impute_median()` for `character` and `factor` now draws values with the
   correct weights. The sampling weights were in a different order from the
   values, so a value making up 90% of the data was drawn about 10% of the time.
