@@ -47,10 +47,20 @@ calc_cv <- function(x) {
     stop("Please recast data.frame `x` as a list of vectors.",
          call. = FALSE)
   }
+  # a plain vector was treated as groups of 1 value (so `Intra` was 0 and no
+  # error), and a non-numeric element failed in `*` with no hint
+  if ( !is.list(x) || length(x) == 0L ||
+       !all(vapply(x, function(.x) is.numeric(.x) && length(.x) > 0L, NA)) ) {
+    stop("`x` must be a non-empty list of non-empty numeric vectors.",
+         call. = FALSE)
+  }
   all_x <- unlist(x)     # all values un-grouped
   if ( any(is.na(all_x)) ) {
     stop("`NAs` detected in some entries. Please remove and retry.",
          call. = FALSE)
+  }
+  if ( length(all_x) < 2L ) {
+    stop("`x` must have at least 2 values in total.", call. = FALSE)   # n - 1
   }
   group_n  <- lengths(x, use.names = FALSE)  # vector of n
   sum_n1   <- sum(group_n) - 1               # denominator below

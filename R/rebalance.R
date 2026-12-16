@@ -44,7 +44,10 @@ rebalance <- function(data, var, method = c("down", "up")) {
   # if NULL, lazyeval 'var' and eval promise in 'data' to pull variable
   spl_vec  <- spl_vec %||% eval(substitute(var), envir = data)
   # spl_vec <- dplyr::pull(data, !!enquo(var)) # nolint: commented_code_linter.
-  stopifnot(length(unique(spl_vec)) == 2L)      # check binary
+  if ( length(unique(spl_vec)) != 2L ) {       # check binary
+    stop("`var` must have exactly 2 distinct values (`NA` counts as one), not ",
+         value(length(unique(spl_vec))), ".", call. = FALSE)
+  }
 
   .n <- switch(method, down = min(table(spl_vec)), up = max(table(spl_vec)))
 
