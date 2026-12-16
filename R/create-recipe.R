@@ -280,7 +280,7 @@ update.rcp <- function(object, ...) {
 #' @noRd
 #' @importFrom tibble deframe
 #' @export
-get_recipe_params.rcp <- function(recipe, param = "scale") {
+get_recipe_params.rcp <- function(recipe, param) {
   param_name <- ifelse(param == "scale", "sds", "means")
   deframe(recipe$par_tbl[, c("feature", param_name)])
 }

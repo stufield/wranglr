@@ -62,3 +62,12 @@ test_that("`get_recipe_params()` gives errors/warnings/info based on input", {
   expect_error(get_recipe_params(rec), 'argument "param" is missing')
   expect_error(get_recipe_params(train, "center"), "Couldn't find a S3 method")
 })
+
+test_that("`param` is required, and must be a single 'scale' or 'center'", {
+  expect_error(get_recipe_params(rcp_rec), 'argument "param" is missing')
+  expect_error(get_recipe_params(rcp_rec, c("scale", "center")),
+               "Method not implemented for param")
+  expect_error(get_recipe_params(rcp_rec, NULL), "Method not implemented")
+  expect_error(get_recipe_params(rcp_rec, 1), "Method not implemented")
+  expect_error(get_recipe_params(rcp_rec, NA_character_), "Method not implemented")
+})
