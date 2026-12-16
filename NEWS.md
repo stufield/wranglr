@@ -24,6 +24,11 @@
 
 ## Minor improvements and fixes
 
+* `center_scale()`, `undo_center_scale()`, `create_recipe()`, and
+  `feature_matrix()` now work for a single feature. A one-column subset of a
+  data frame was dropped to a vector, so `center_scale()` gave "All elements of
+  `.l` must be of equal length", and a recipe or `feature_matrix()` had no
+  feature name (the recipe table had no `feature` column).
 * `bind_union()` and `bind_intersect()` now work for a single data frame; it was
   split into its columns and gave "All `...` must be data frames!".
 * `impute_median()` for `character` and `factor` now draws values with the

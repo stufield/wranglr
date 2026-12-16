@@ -84,7 +84,9 @@ center_scale.data.frame <- function(data, par_tbl = NULL, feat = NULL,
   }
 
   feats <- par_tbl$feature
-  pars  <- list(data = data[, feats],
+  # `drop = FALSE`: one feature gave a vector, of a different length to the
+  # parameters, so `piter()` failed
+  pars  <- list(data = data[, feats, drop = FALSE],
                 means = par_tbl$means,
                 sds  = par_tbl$sds)
 
@@ -168,7 +170,7 @@ undo_center_scale <- function(data, feat = NULL) {
   center  <- attr(data, "center_lgl")
   scale   <- attr(data, "scale_lgl")
   pars    <- as.list(par_tbl)  # convert list
-  pars$data <- data[, feats]    # add `data`
+  pars$data <- data[, feats, drop = FALSE]    # add `data`
 
   if ( center && scale ) {
     ret_data <- piter(pars, ~ data * sds + means) |> data.frame()

@@ -29,9 +29,11 @@ feature_matrix <- function(data, feat = NULL) {
   if ( inherits(data, "soma_adat") ) {
     data.matrix(data[, get_analytes(data)])
   } else if ( !is.null(feat) ) {
-    data.matrix(data[, feat])
+    # `drop = FALSE`: one feature gave a vector, so the matrix had no column
+    # name, and `.genParTbl()` made a table with no `feature` column
+    data.matrix(data[, feat, drop = FALSE])
   } else {
     idx <- vapply(data, is.numeric, NA)
-    data.matrix(data[, idx])
+    data.matrix(data[, idx, drop = FALSE])
   }
 }
