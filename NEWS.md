@@ -2,6 +2,13 @@
 
 ## Breaking changes
 
+* `bake_recipe()` now errors if the data lack any feature of the recipe, for
+  every recipe. The check was only made when `log10 = TRUE`; with
+  `log10 = FALSE` the features that were present were transformed and the result
+  was marked as baked, with no error. The error lists the missing features and
+  says to add them to `data`, or to create a recipe with only the available
+  features via `create_recipe(feat = ...)`.
+
 * `calc_cv()` now errors with a clear message unless `x` is a non-empty list of
   non-empty numeric vectors with at least 2 values in total. A plain vector was
   treated as groups of 1 value and gave an `Intra` of 0; other input failed in
@@ -62,8 +69,8 @@
   number of rows of `data` (it gave "Tibble columns must have compatible
   sizes").
 * `get_recipe_params()` now gives the "Method not implemented" error when
-  `param` is not a single `"scale"` or `"center"`, in place of "the condition has
-  length > 1". `param` is still required; the unreachable default
+  `param` is not a single `"scale"` or `"center"`, in place of "the condition
+  has length > 1". `param` is still required; the unreachable default
   `param = "scale"` of the `recipe` and `rcp` methods is removed.
 * `impute_missing()` now needs at least 2 observed values to fit, so a vector of
   `NA` no longer gives `NaN` values (the check of 10 values counted the `NA`,

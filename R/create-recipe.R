@@ -148,9 +148,24 @@ bake_recipe <- function(x, data) {
     data <- .apply_dot_funcs(data, x[x$dot_vars])
   }
 
+  # Checked for *every* recipe. It was only inside the `log10` branch, so with
+  # `log10 = FALSE` data that lacked a feature were baked without it: the
+  # features present were transformed and the result was marked as baked,
+  # silently. (`center_scale()` drops the `par_tbl` features that are not in
+  # the data.)
+  columns <- x$features
+  missing <- setdiff(columns, names(data))
+  if ( length(missing) > 0L ) {
+    stop(
+      "Features missing in `data`: ", value(missing), ".\n",
+      "A recipe can only be applied to data that contain all of its features. ",
+      "Add the missing column(s) to `data`, or create a new recipe with only ",
+      "the features that are available, via `create_recipe(feat = ...)`.",
+      call. = FALSE
+    )
+  }
+
   if ( x$log10_lgl ) {
-    columns <- x$features
-    stopifnot("Features missing in `data`." = all(columns %in% names(data)))
     for ( col in columns ) {
       data[[col]] <- log10(data[[col]])
     }
