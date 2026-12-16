@@ -91,7 +91,7 @@ rcp
 ### Imputing Data
 
 - `impute_outliers()`, `get_outliers()` (`helpr`)
-- `imputeNAs()`
+- `impute_median()`
 
 ``` r
 # Outliers
@@ -122,10 +122,10 @@ x[ c(3, 5) ] <- NA
 median(x, na.rm = TRUE)
 #> [1] -0.2214052
 
-imputeNAs(x)
+impute_median(x)
 #> [1] -0.6264538  0.1836433 -0.2214052  1.5952808 -0.2214052 -0.8204684
 
-table(imputeNAs(x))
+table(impute_median(x))
 #> 
 #> -0.820468384118015 -0.626453810742332 -0.221405243260125  0.183643324222082   1.59528080213779 
 #>                  1                  1                  2                  1                  1
@@ -193,64 +193,8 @@ levels(bar$a)   # 1 level now
 
 ------------------------------------------------------------------------
 
-### Sequence IDs and Annotations
+### Sequence IDs and Annotations (deprecated)
 
-- `lookup_anno()`
-- `seq_lookup()`
-- `seqify()`
-
-``` r
-seqs <- withr::with_seed(101, sample(names(sample_df), 10L))
-seqs
-#>  [1] "seq.4500.50" "seq.2654.19" "seq.4993.16" "seq.3074.6"  "seq.4721.54" "seq.3516.60"
-#>  [7] "seq.3194.36" "seq.3197.70" "seq.3448.13" "seq.4719.58"
-
-# NAs for those analytes dropped from menu
-seq_lookup(seqs)
-#> # A tibble: 10 × 9
-#>    seq         SeqId   EntrezGeneSymbol Target          TargetFullName Dilution UniProt List  Reason
-#>    <chr>       <chr>   <chr>            <chr>           <chr>          <chr>    <chr>   <chr> <chr> 
-#>  1 seq.4500.50 4500-50 CLEC11A          SCGF-alpha      Stem cell gro… 0.5%     Q9Y240  ""    ""    
-#>  2 seq.2654.19 2654-19 TNFRSF1A         TNF sR-I        Tumor necrosi… 20%      P19438  ""    ""    
-#>  3 seq.4993.16 4993-16 GSTA3            GSTA3           Glutathione S… 20%      Q16772  ""    ""    
-#>  4 seq.3074.6  3074-6  LBP              LBP             Lipopolysacch… 0.005%   P18428  ""    ""    
-#>  5 seq.4721.54 4721-54 TFF3             TFF3            Trefoil facto… 0.5%     Q07654  ""    ""    
-#>  6 seq.3516.60 3516-60 CXCL12           SDF-1           Stromal cell-… 20%      P48061  ""    ""    
-#>  7 seq.3194.36 3194-36 GP6              GPVI            Platelet glyc… 0.5%     Q9HCN6  ""    ""    
-#>  8 seq.3197.70 3197-70 IDE              IDE             Insulin-degra… 20%      P14735  ""    ""    
-#>  9 seq.3448.13 3448-13 INSR             IR              Insulin recep… 20%      P06213  ""    ""    
-#> 10 seq.4719.58 4719-58 PDIA3            Protein disulf… Protein disul… 0.5%     P30101  ""    ""
-
-seqify(seqs)
-#> ══ SeqId Lookup ════════════════════════════════════════════════════════════════════════════════════
-#>   SeqId-Feature     GeneID       Target                                                   List     Reason
-#> ────────────────────────────────────────────────────────────────────────────────────────────────────
-#> ▶ seq.4500.50    ❯  CLEC11A   ❯  Stem cell growth factor-alpha                         ❯        ❯        
-#> ▶ seq.2654.19    ❯  TNFRSF1A  ❯  Tumor necrosis factor receptor superfamily member 1A  ❯        ❯        
-#> ▶ seq.4993.16    ❯  GSTA3     ❯  Glutathione S-transferase A3                          ❯        ❯        
-#> ▶ seq.3074.6     ❯  LBP       ❯  Lipopolysaccharide-binding protein                    ❯        ❯        
-#> ▶ seq.4721.54    ❯  TFF3      ❯  Trefoil factor 3                                      ❯        ❯        
-#> ▶ seq.3516.60    ❯  CXCL12    ❯  Stromal cell-derived factor 1                         ❯        ❯        
-#> ▶ seq.3194.36    ❯  GP6       ❯  Platelet glycoprotein VI                              ❯        ❯        
-#> ▶ seq.3197.70    ❯  IDE       ❯  Insulin-degrading enzyme                              ❯        ❯        
-#> ▶ seq.3448.13    ❯  INSR      ❯  Insulin receptor                                      ❯        ❯        
-#> ▶ seq.4719.58    ❯  PDIA3     ❯  Protein disulfide-isomerase A3                        ❯        ❯
-
-# Pass `tbl` containing annotations
-# to reconstitute those missing ones
-anno <- attr(sample_df, "anno")
-seq_lookup(seqs, tbl = anno)
-#> # A tibble: 10 × 5
-#>    seq         SeqId   EntrezGeneSymbol Target                         TargetFullName               
-#>    <chr>       <chr>   <chr>            <chr>                          <chr>                        
-#>  1 seq.4500.50 4500-50 CLEC11A          SCGF-alpha                     Stem Cell Growth Factor-alpha
-#>  2 seq.2654.19 2654-19 TNFRSF1A         TNF sR-I                       Tumor necrosis factor recept…
-#>  3 seq.4993.16 4993-16 GSTA3            GSTA3                          Glutathione S-transferase A3 
-#>  4 seq.3074.6  3074-6  LBP              LBP                            Lipopolysaccharide-binding p…
-#>  5 seq.4721.54 4721-54 TFF3             TFF3                           Trefoil factor 3             
-#>  6 seq.3516.60 3516-60 CXCL12           SDF-1                          Stromal cell-derived factor 1
-#>  7 seq.3194.36 3194-36 GP6              GPVI                           Platelet glycoprotein VI     
-#>  8 seq.3197.70 3197-70 IDE              IDE                            Insulin-degrading enzyme     
-#>  9 seq.3448.13 3448-13 INSR             IR                             Insulin receptor             
-#> 10 seq.4719.58 4719-58 PDIA3            Protein disulfide isomerase A3 Protein disulfide-isomerase …
-```
+The annotation functions `get_anno()`, `grep_anno()`, `seq_lookup()`, and
+`seqify()` are deprecated as of wranglr 0.0.4 and will be removed in a future
+version. They still work, but each call gives a deprecation warning.
