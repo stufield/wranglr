@@ -23,7 +23,6 @@ Imports:
     withr
 Suggests:
     ggplot2,
-    httr,
     knitr,
     lifecycle,
     lintr,
