@@ -24,6 +24,9 @@
 
 ## Minor improvements and fixes
 
+* `create_kfold()` now errors with a clear message if `k` is greater than the
+  number of rows of `data` (it gave "Tibble columns must have compatible
+  sizes").
 * `calc_cv()` now errors with a clear message unless `x` is a non-empty list of
   non-empty numeric vectors with at least 2 values in total. A plain vector was
   treated as groups of 1 value and gave an `Intra` of 0; other input failed in

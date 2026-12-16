@@ -77,6 +77,12 @@ create_kfold <- function(data, k = 10L, repeats = 1L, breaks = NULL, ...) {
 
   .check_int(k)
   .check_int(repeats)
+  # with fewer rows than folds some folds are empty. That gave "Tibble columns
+  # must have compatible sizes" (`k` > rows), or the same for 0 rows
+  if ( k > nrow(data) ) {
+    stop("`k` (", value(k), ") cannot be greater than the number of rows in ",
+         "`data` (", value(nrow(data)), ").", call. = FALSE)
+  }
 
   # user can currently only pass `depth` through ...
   # could expand to allow for `n_unique`
