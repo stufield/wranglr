@@ -85,6 +85,8 @@
 
 ## Maintenance
 
+* Removed the unused internal `add_seq()`, which was only a copy of the helpr
+  function of the same name.
 * Removed unreachable code after the `stop()` of the `matrix` method of
   `center_scale()`; the method still gives the same error.
 
