@@ -84,3 +84,42 @@ test_that("`match_samples()` throws errors/warnings as appropriate", {
     "Duplicate sample IDs exist"
   )
 })
+
+test_that("`match_samples()` works if the data have columns named `x` or `y`", {
+  # a column named like an argument masked it inside `filter()`
+  a <- data.frame(SampleId = c("s3", "s1", "s2"), x = 1:3, y = 7:9)
+  b <- data.frame(SampleId = c("s2", "s3", "s4"), x = 4:6, y = 1:3)
+  out <- match_samples(a, b)
+  expect_equal(out$a$SampleId, c("s2", "s3"))
+  expect_equal(out$b$SampleId, c("s2", "s3"))
+  expect_equal(out$a$x, c(3L, 1L))     # values of `a`, sorted by id
+  expect_equal(out$b$x, c(4L, 5L))
+})
+
+test_that("`match_samples()` works if `idcol` is not a syntactic name", {
+  # `str2lang("Sample Id")` is a syntax error
+  a <- data.frame(`Sample Id` = c("s2", "s1"), v = 1:2, check.names = FALSE)
+  b <- data.frame(`Sample Id` = c("s1", "s2"), w = 3:4, check.names = FALSE)
+  out <- match_samples(a, b, idcol = "Sample Id")
+  expect_equal(out$a[["Sample Id"]], c("s1", "s2"))
+  expect_equal(out$a$v, c(2L, 1L))
+  expect_equal(out$b$w, c(3L, 4L))
+})
+
+test_that("`match_samples()` row names follow the matched samples", {
+  a <- data.frame(SampleId = c("s3", "s1", "s2"), v = 1:3,
+                  row.names = c("r3", "r1", "r2"))
+  b <- data.frame(SampleId = c("s2", "s3"), w = 1:2)
+  expect_equal(rownames(match_samples(a, b)$a), c("r2", "r3"))
+})
+
+test_that("`match_samples()` errors for no overlap, duplicates, and bad input", {
+  a <- data.frame(SampleId = c("s1", "s2"))
+  b <- data.frame(SampleId = c("s3", "s4"))
+  expect_error(match_samples(a, b), "have no samples in common", fixed = TRUE)
+  dup <- data.frame(SampleId = c("s1", "s1", "s2"))
+  expect_error(match_samples(dup, a), "Duplicate sample IDs", fixed = TRUE)
+  expect_error(match_samples(a, b, idcol = "nope"), "`idcol` must be a variable",
+               fixed = TRUE)
+  expect_error(match_samples(1:3, a), "`x` must be a `data.frame`.", fixed = TRUE)
+})

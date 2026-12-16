@@ -43,10 +43,14 @@ match_samples <- function(x, y, idcol = "SampleId") {
     )
   }
 
-  df_x <- dplyr::filter(x, x[[idcol]] %in% shared_ids) |>
-    arrange(!!str2lang(idcol))
-  df_y <- dplyr::filter(y, y[[idcol]] %in% shared_ids) |>
-    arrange(!!str2lang(idcol))
+  # `.data[[idcol]]`, not `x[[idcol]]`: inside `filter()` a *column* named `x`
+  # (or `y`) masked the argument, so those data failed with "subscript out of
+  # bounds". It also removes `str2lang()`, which failed for an `idcol` that is
+  # not a valid name, e.g. "Sample Id".
+  df_x <- dplyr::filter(x, .data[[idcol]] %in% shared_ids) |>
+    arrange(.data[[idcol]])
+  df_y <- dplyr::filter(y, .data[[idcol]] %in% shared_ids) |>
+    arrange(.data[[idcol]])
 
   if ( nrow(df_x) != n || nrow(df_y) != n ) {
     stop(

@@ -24,6 +24,9 @@
 
 ## Minor improvements and fixes
 
+* `match_samples()` now works when the data have a column named `x` or `y`
+  (it failed with "subscript out of bounds"), and when `idcol` is not a valid R
+  name, such as `"Sample Id"` (a syntax error before).
 * `cast_numeric()` no longer converts `Date` and `POSIXct` objects (or columns)
   to the number of days or seconds since 1970; they are returned unchanged. The
   data frame method now keeps the row names and other attributes, which it
