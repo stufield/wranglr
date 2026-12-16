@@ -24,6 +24,12 @@
 
 ## Minor improvements and fixes
 
+* `center_scale()` with only one of `center` or `scale` now keeps the
+  parameters it applied in the stored `par_tbl`, so `undo_center_scale()`
+  reverses it. Both means and sds were reset to 0 and 1, so the undo did
+  nothing. Only the step that is not applied is now set to 0 (means) or 1 (sds).
+  A `par_tbl` that lacks the column of the step that is not applied now works;
+  it was an error.
 * `impute_missing(distr = "norm")` now imputes around the correct mean for data
   with a negative mean. The normal fit was bounded to a positive mean, so it
   returned a mean of `1e-06` and imputed values around 0. The fit now uses the

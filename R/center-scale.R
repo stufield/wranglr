@@ -71,6 +71,18 @@ center_scale.data.frame <- function(data, par_tbl = NULL, feat = NULL,
     par_tbl <- rearrange(par_tbl, "feature", names(data))
   }
 
+  # A step that is not applied gets the neutral value (mean 0, sd 1) in the
+  # `par_tbl` stored on the result. Only that step: both columns used to be
+  # reset after the fact when *either* was off, including the column just
+  # applied, so `undo_center_scale()` had nothing to undo with. Done before
+  # `pars` so a `par_tbl` without the unused column also works.
+  if ( !center ) {
+    par_tbl$means <- 0
+  }
+  if ( !scale ) {
+    par_tbl$sds <- 1
+  }
+
   feats <- par_tbl$feature
   pars  <- list(data = data[, feats],
                 means = par_tbl$means,
@@ -86,11 +98,6 @@ center_scale.data.frame <- function(data, par_tbl = NULL, feat = NULL,
     stop("At least 1 of 'center' or 'scale' must be `TRUE`.", call. = FALSE)
   }
   data[, feats] <- ret_data[, feats] # replace un-scaled -> scaled
-
-  if ( !(center && scale) ) {
-    par_tbl$means <- 0
-    par_tbl$sds   <- 1
-  }
 
   structure(
     data,
