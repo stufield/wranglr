@@ -109,14 +109,9 @@ center_scale.tr_data <- center_scale.data.frame
 #' @export
 center_scale.matrix <- function(data, par_tbl = NULL, feat = NULL,
                                 center = TRUE, scale = TRUE) {
+  # not implemented; the code that used to follow the `stop()` never ran and
+  # was removed (see `base::scale()` for matrices)
   stop("The `matrix` method needs work. Please try again later.", call. = FALSE)
-  if ( center ) {
-    center <- colMeans(data, na.rm = TRUE)
-  }
-  if ( scale ) {
-    scale <- apply(data, 2, stats::sd, na.rm = TRUE)
-  }
-  scale(data, center = center, scale = scale)
 }
 
 
