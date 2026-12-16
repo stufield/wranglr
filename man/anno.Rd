@@ -6,7 +6,7 @@
 \alias{grep_anno}
 \alias{seq_lookup}
 \alias{seqify}
-\title{Protein Annotations}
+\title{Protein Annotations \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}}
 \usage{
 get_anno()
 
@@ -79,6 +79,13 @@ of their choice.
 dispatch the S3 print method during interactive use.
 
 }}
+\section{Deprecated}{
+
+All functions of this family were deprecated in \pkg{wranglr} 0.0.4
+and will be removed in a future version. There is no replacement.
+Each call gives a deprecation warning, but still works.
+}
+
 \examples{
 get_anno()
 
