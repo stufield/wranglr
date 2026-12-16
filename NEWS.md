@@ -33,6 +33,7 @@
   `Suggests`, so that function failed without it. The function is removed, so
   nothing calls **lifecycle** at run time. It stays in `Suggests` for the help
   page badges.
+* **httr** is removed from `Suggests`; it was not used anywhere.
 * **withr** is now in `Imports`; `impute_missing()` calls `withr::with_seed()`
   and failed when it was not installed. It is loaded on first use, not at
   `library(wranglr)`.
