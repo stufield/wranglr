@@ -27,7 +27,11 @@
 #' get_recipe_params(rcp, "scale")
 #' @export
 get_recipe_params <- function(recipe, param) {
-  if ( !param %in% c("scale", "center") ) {
+  # `param` is required (no default): it is checked here, before dispatch, so
+  # a default on the methods could never be used. A `param` that is not a
+  # single string used to fail in `if ()` with "the condition has length > 1"
+  if ( !is.character(param) || length(param) != 1L ||
+       !param %in% c("scale", "center") ) {
     stop("Method not implemented for param '", param,
          "'. Possible values are 'scale' and 'center'.", call. = FALSE)
   }
@@ -46,7 +50,7 @@ get_recipe_params.default <- function(recipe, param) {
 #' @noRd
 #' @importFrom stats setNames
 #' @export
-get_recipe_params.recipe <- function(recipe, param = "scale") {
+get_recipe_params.recipe <- function(recipe, param) {
   stepnames <- vapply(recipe$steps, function(step) class(step)[1L], "")
   steps <- setNames(recipe$steps, stepnames)
 

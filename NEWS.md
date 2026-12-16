@@ -24,6 +24,10 @@
 
 ## Minor improvements and fixes
 
+* `get_recipe_params()` now gives the "Method not implemented" error when
+  `param` is not a single `"scale"` or `"center"`, in place of "the condition has
+  length > 1". `param` is still required; the unreachable default
+  `param = "scale"` of the `recipe` and `rcp` methods is removed.
 * `center_scale()`, `undo_center_scale()`, `create_recipe()`, and
   `feature_matrix()` now work for a single feature. A one-column subset of a
   data frame was dropped to a vector, so `center_scale()` gave "All elements of
