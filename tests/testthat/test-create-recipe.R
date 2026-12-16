@@ -104,3 +104,100 @@ test_that("you can convert a recipe without log10-transform step", {
 test_that("converting a `rcp` object returns the `rcp` as is", {
   expect_equal(convert_recipe(rcp), rcp)
 })
+
+# Testing `...` processing ----
+test_that("`...` functions are applied to the data before the recipe", {
+  rcp2 <- create_recipe(
+    train, feat = feats, log10 = FALSE,
+    seq.1212.1 = function(x) x / 10     # applied *first*, and to the data
+  )
+  expect_equal(rcp2$dot_vars, "seq.1212.1")
+  expect_equal(rcp2$par_tbl$means[1L], mean(train$seq.1212.1 / 10))
+  expect_equal(rcp2$par_tbl$means[2L], mean(train$seq.2929.5))   # not touched
+  expect_type(rcp2$seq.1212.1, "closure")   # the function is kept in the recipe
+})
+
+test_that("`bake_recipe()` applies the `...` functions to new data", {
+  rcp2  <- create_recipe(train, feat = feats, log10 = FALSE,
+                         seq.1212.1 = function(x) x / 10)
+  baked <- bake_recipe(rcp2, test)
+  expect_equal(baked$seq.1212.1,
+               (test$seq.1212.1 / 10 - rcp2$par_tbl$means[1L]) /
+                 rcp2$par_tbl$sds[1L])
+  expect_true(is.baked(baked))
+  expect_equal(test$seq.1212.1, test$seq.1212.1)   # `test` is not modified
+})
+
+test_that("`print()` of a recipe with `...` lists the extra processing", {
+  rcp2 <- create_recipe(train, feat = feats, seq.1212.1 = function(x) x / 10,
+                        seq.2929.5 = abs)
+  out <- capture.output(res <- print(rcp2))
+  expect_true(any(grepl("Additional processing", out, fixed = TRUE)))
+  expect_true(any(grepl("seq.1212.1", out, fixed = TRUE) &
+                    grepl("x/10", out, fixed = TRUE)))
+  expect_true(any(grepl("seq.2929.5", out, fixed = TRUE) &
+                    grepl("abs", out, fixed = TRUE)))
+  expect_identical(res, rcp2)
+  # and a recipe without them does not
+  out0 <- capture.output(print(rcp))
+  expect_false(any(grepl("Additional processing", out0, fixed = TRUE)))
+})
+
+test_that("`print()` marks the steps that are off", {
+  out <- capture.output(print(create_recipe(train, log10 = FALSE, scale = FALSE)))
+  expect_match(out[grepl("log10-transformed", out)], symbl$cross, fixed = TRUE)
+  expect_match(out[grepl("Centered", out)], symbl$tick, fixed = TRUE)
+  expect_match(out[grepl("Scaled", out)], symbl$cross, fixed = TRUE)
+})
+
+test_that("`update()` replaces elements of a recipe", {
+  upd <- update(rcp, log10_lgl = FALSE, extra = "x")
+  expect_false(upd$log10_lgl)
+  expect_equal(upd$extra, "x")
+  expect_s3_class(upd, "rcp")
+  expect_true(rcp$log10_lgl)          # the original is not modified
+  expect_identical(update(rcp), rcp)  # nothing to update
+})
+
+test_that("`bake_recipe()` validates its input", {
+  expect_error(bake_recipe(list(), test), "`x` must be a 'rcp' object.",
+               fixed = TRUE)
+  bad <- rcp
+  bad$par_tbl <- tibble::tibble(feature = feats)   # no means or sds
+  expect_error(bake_recipe(bad, test), "`.check_par_tbl(x$par_tbl)` failed.",
+               fixed = TRUE)
+})
+
+test_that("a baked recipe that does nothing is only marked as baked", {
+  rcp0 <- create_recipe(train, log10 = FALSE, center = FALSE, scale = FALSE)
+  out  <- bake_recipe(rcp0, test)
+  expect_true(is.baked(out))
+  expect_equal(out, test, ignore_attr = TRUE)
+})
+
+# Testing convert, other branches ----
+test_that("a recipe with only a log step has neutral parameters", {
+  rec <- recipes::recipe(sample_id ~ ., data = train) |>
+    recipes::step_log(recipes::all_predictors(), base = 10) |>
+    recipes::prep()
+  new <- convert_recipe(rec)
+  expect_equal(new$par_tbl$means, c(0, 0))   # no shift
+  expect_equal(new$par_tbl$sds, c(1, 1))     # no scale
+  expect_true(new$log10_lgl)
+  expect_false(new$center_lgl)
+  expect_false(new$scale_lgl)
+  expect_null(new$dot_vars)
+})
+
+test_that("a stripped recipe takes its size from the template", {
+  rec <- recipes::recipe(sample_id ~ ., data = train) |>
+    recipes::step_center(recipes::all_predictors()) |>
+    recipes::prep()
+  rec$tr_info <- NULL
+  expect_equal(convert_recipe(rec)$n, nrow(rec$template))
+})
+
+test_that("`convert_recipe()` needs a `recipe` or `rcp` object", {
+  expect_error(convert_recipe(list()), "`object` must be a `recipe` object.",
+               fixed = TRUE)
+})
