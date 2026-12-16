@@ -24,6 +24,10 @@
 
 ## Minor improvements and fixes
 
+* `cast_numeric()` no longer converts `Date` and `POSIXct` objects (or columns)
+  to the number of days or seconds since 1970; they are returned unchanged. The
+  data frame method now keeps the row names and other attributes, which it
+  dropped.
 * `center_scale()` with only one of `center` or `scale` now keeps the
   parameters it applied in the stored `par_tbl`, so `undo_center_scale()`
   reverses it. Both means and sds were reset to 0 and 1, so the undo did

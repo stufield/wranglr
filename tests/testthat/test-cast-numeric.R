@@ -80,3 +80,42 @@ test_that("`cast_numeric()` data frame method", {
   expect_equal(c(table(vapply(new, class, character(1)))),
                c(character = 1, factor = 1, integer = 1, numeric = 5))
 })
+
+# dates and row names ----
+test_that("`cast_numeric()` does not convert dates and date-times", {
+  # they were converted to the number of days/seconds since 1970
+  d  <- as.Date("2020-01-02") + 0:1
+  tm <- as.POSIXct("2020-01-02 03:04:05", tz = "UTC") + 0:1
+  expect_identical(cast_numeric(d), d)
+  expect_identical(cast_numeric(tm), tm)
+  expect_identical(cast_numeric(as.POSIXlt(tm)), as.POSIXlt(tm))
+  expect_identical(cast_numeric(list(a = d))$a, d)
+})
+
+test_that("`cast_numeric()` keeps date columns of a data frame", {
+  df  <- data.frame(d = as.Date("2020-01-02") + 0:1, s = c("1", "2"))
+  new <- cast_numeric(df)
+  expect_s3_class(new$d, "Date")
+  expect_equal(new$d, df$d)
+  expect_equal(new$s, c(1, 2))
+})
+
+test_that("`cast_numeric()` keeps row names, attributes and class", {
+  # row names were reset to 1, 2, ...
+  df <- data.frame(a = c("1", "2"), b = c("x", "y"), row.names = c("r1", "r2"))
+  attr(df, "extra") <- "kept"
+  new <- cast_numeric(df)
+  expect_equal(rownames(new), c("r1", "r2"))
+  expect_equal(attr(new, "extra"), "kept")
+  expect_equal(new$a, c(1, 2))
+  expect_equal(new$b, c("x", "y"))
+  tb <- tibble::tibble(a = c("1", "2"))
+  expect_s3_class(cast_numeric(tb), "tbl_df")
+  expect_equal(cast_numeric(tb)$a, c(1, 2))
+})
+
+test_that("`cast_numeric()` of an empty data frame and non-syntactic names", {
+  expect_equal(cast_numeric(data.frame()), data.frame())
+  df <- data.frame(`a b` = "1", check.names = FALSE)
+  expect_named(cast_numeric(df), "a b")
+})
