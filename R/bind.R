@@ -94,7 +94,9 @@ bind_union <- function(...) {
 .checkdots <- function(...) {
   dots <- list(...)
   # if nested list, return the list as is
-  if ( length(dots) == 1L && typeof(dots[[1L]]) == "list" ) {
+  # a data frame is also `typeof()` "list": a single data frame was split into
+  # its columns, and then failed "All `...` must be data frames!"
+  if ( length(dots) == 1L && is.list(dots[[1L]]) && !is.data.frame(dots[[1L]]) ) {
     dots <- unlist(dots, recursive = FALSE)
   }
   df_lgl <- vapply(dots, is.data.frame, NA)
