@@ -20,13 +20,19 @@
 scale_features <- function(.data, scale_vec) {
 
   stopifnot(
+    # the check said "named" but only tested for numeric, so an unnamed
+    # vector reached "No matches" below
     "`scale_vec` must be a named numeric vector." =
-      !is.null(scale_vec) && is.numeric(scale_vec),
+      is.numeric(scale_vec) && !is.null(names(scale_vec)) &&
+        !anyNA(names(scale_vec)),
     "`.data` must be a `data.frame`." = is.data.frame(.data)
   )
 
   stbl    <- enframe(scale_vec, "feature")
-  feats   <- names(vapply(.data, is.numeric, NA))
+  # numeric columns only. `names(vapply(...))` was *every* column (the names
+  # of a logical vector), so a non-numeric column was reported as a "missing
+  # scalar", and a scalar given for one failed in the multiplication
+  feats   <- names(.data)[vapply(.data, is.numeric, NA)]
   common  <- intersect(feats, stbl$feature)
   matches <- data.frame(df_name  = common,
                         vec_name = intersect(common, stbl$feature))
