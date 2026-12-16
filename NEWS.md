@@ -85,6 +85,9 @@
 
 ## Maintenance
 
+* The README and the main vignette no longer call `imputeNAs()` (renamed
+  `impute_median()` in 0.0.3, so they failed) or show the deprecated annotation
+  functions.
 * Removed the unused internal `add_seq()`, which was only a copy of the helpr
   function of the same name.
 * Removed unreachable code after the `stop()` of the `matrix` method of

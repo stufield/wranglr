@@ -113,23 +113,8 @@ levels(bar$a)   # 1 level now
 
 -----------
 
-### Sequence IDs and Annotations
+### Sequence IDs and Annotations (deprecated)
 
-* `lookup_anno()`
-* `seq_lookup()`
-* `seqify()`
-
-```{r seq-lookup}
-seqs <- withr::with_seed(101, sample(names(sample_df), 10))
-seqs
-
-# NAs for those analytes dropped from menu
-seq_lookup(seqs)
-
-seqify(seqs)
-
-# Pass `tbl` containing annotations
-# to reconstitute those missing ones
-anno <- attr(sample_df, "anno")
-seq_lookup(seqs, tbl = anno)
-```
+The annotation functions `get_anno()`, `grep_anno()`, `seq_lookup()`, and
+`seqify()` are deprecated as of wranglr 0.0.4 and will be removed in a future
+version. They still work, but each call gives a deprecation warning.
