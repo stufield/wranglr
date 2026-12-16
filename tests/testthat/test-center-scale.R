@@ -176,3 +176,50 @@ test_that("a baked recipe with only centering can be undone", {
   expect_equal(baked$seq.1212.1, data$seq.1212.1 - mean(data$seq.1212.1))
   expect_equal(undo_center_scale(baked), data, ignore_attr = TRUE)
 })
+
+# a single feature ----
+test_that("`feature_matrix()` of one feature is a 1-column named matrix", {
+  # a data frame subset dropped to a vector: no column name
+  m <- feature_matrix(data, "foo")
+  expect_true(is.matrix(m))
+  expect_equal(dim(m), c(10L, 1L))
+  expect_equal(colnames(m), "foo")
+  expect_equal(rownames(m), rownames(data))
+  # also when the only numeric column is picked by default
+  m2 <- feature_matrix(data[, c("sample_id", "foo")])
+  expect_equal(colnames(m2), "foo")
+})
+
+test_that("`feature_matrix()` default is all numeric columns", {
+  m <- feature_matrix(data)
+  expect_equal(colnames(m), feats)
+  expect_equal(feature_matrix(data, feats[1:2]), m[, 1:2])
+})
+
+test_that("a parameter table of one feature has its `feature` column", {
+  tbl <- .genParTbl(data, "foo")
+  expect_equal(tbl$feature, "foo")
+  expect_equal(tbl$means, mean(data$foo))
+  expect_equal(tbl$sds, sd(data$foo))
+})
+
+test_that("`center_scale()` works for one feature, and is undone", {
+  # it failed: "All elements of `.l` must be of equal length."
+  cs1 <- center_scale(data, feat = "seq.1212.1")
+  expect_equal(cs1$seq.1212.1, as.vector(scale(data$seq.1212.1)))
+  expect_equal(cs1$seq.2929.5, data$seq.2929.5)     # other columns untouched
+  expect_equal(attr(cs1, "par_tbl")$feature, "seq.1212.1")
+  expect_equal(undo_center_scale(cs1), data, ignore_attr = TRUE)
+  # a tibble too
+  ct <- center_scale(tibble::as_tibble(data), feat = "foo")
+  expect_s3_class(ct, "tbl_df")
+  expect_equal(ct$foo, as.vector(scale(data$foo)))
+})
+
+test_that("a recipe of one feature is created and baked", {
+  rcp <- create_recipe(data, feat = "seq.1212.1", log10 = FALSE)
+  expect_equal(rcp$par_tbl$feature, "seq.1212.1")
+  expect_equal(rcp$p, 1L)
+  baked <- bake_recipe(rcp, data)
+  expect_equal(baked$seq.1212.1, as.vector(scale(data$seq.1212.1)))
+})
