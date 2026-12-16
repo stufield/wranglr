@@ -56,7 +56,7 @@ test_that("`get_recipe_params()` gives errors/warnings/info based on input", {
 
   expect_warning(
     out <- get_recipe_params(rec_nostep, "center"),
-    "'recipe' has no 'center' step"
+    "`recipe` has no 'center' step"
   )
   expect_null(out)
   expect_error(get_recipe_params(rec), 'argument "param" is missing')
