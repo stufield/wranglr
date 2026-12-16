@@ -201,3 +201,38 @@ test_that("`convert_recipe()` needs a `recipe` or `rcp` object", {
   expect_error(convert_recipe(list()), "`object` must be a `recipe` object.",
                fixed = TRUE)
 })
+
+# Missing features ----
+test_that("`bake_recipe()` errors if the data lack a feature, for every recipe", {
+  # with `log10 = FALSE` the check was skipped: the features that were present
+  # were transformed, the result was marked as baked, and there was no error
+  msg <- "Features missing in `data`: 'seq.2929.5'"
+  steps <- list(c(TRUE, TRUE), c(FALSE, TRUE), c(FALSE, FALSE), c(TRUE, FALSE))
+  for ( opts in steps ) {
+    r <- create_recipe(train, log10 = opts[1L], center = opts[2L], scale = opts[2L])
+    expect_error(bake_recipe(r, test[, c("sample_id", "seq.1212.1")]), msg,
+                 fixed = TRUE, info = paste(opts, collapse = " "))
+  }
+})
+
+test_that("the error names all missing features and says what to do", {
+  r   <- create_recipe(train, log10 = FALSE)
+  err <- tryCatch(bake_recipe(r, test["sample_id"]), error = function(e) e)
+  expect_s3_class(err, "error")
+  expect_match(conditionMessage(err), "'seq.1212.1', 'seq.2929.5'", fixed = TRUE)
+  expect_match(conditionMessage(err), "Add the missing column(s)", fixed = TRUE)
+  expect_match(conditionMessage(err), "create_recipe(feat = ...)", fixed = TRUE)
+})
+
+test_that("`bake_recipe()` of a recipe that does nothing still needs the features", {
+  r0 <- create_recipe(train, log10 = FALSE, center = FALSE, scale = FALSE)
+  expect_error(bake_recipe(r0, test["sample_id"]), "Features missing in `data`",
+               fixed = TRUE)
+  expect_true(is.baked(bake_recipe(r0, test)))   # with them it is fine
+})
+
+test_that("extra columns in the data are allowed", {
+  extra <- cbind(test, other = seq_len(nrow(test)))
+  expect_true(is.baked(bake_recipe(rcp, extra)))
+  expect_equal(bake_recipe(rcp, extra)$other, extra$other)
+})
