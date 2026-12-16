@@ -61,8 +61,7 @@ data.frame(
 \code{\link[=median]{median()}}
 
 Other impute: 
-\code{\link{impute_outliers}()},
-\code{\link{impute_predictors}()}
+\code{\link{impute_outliers}()}
 }
 \author{
 Stu Field

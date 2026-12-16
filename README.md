@@ -92,7 +92,6 @@ rcp
 
 - `impute_outliers()`, `get_outliers()` (`helpr`)
 - `imputeNAs()`
-- `impute_predictors()`
 
 ``` r
 # Outliers
@@ -130,20 +129,6 @@ table(imputeNAs(x))
 #> 
 #> -0.820468384118015 -0.626453810742332 -0.221405243260125  0.183643324222082   1.59528080213779 
 #>                  1                  1                  2                  1                  1
-
-# Predictors
-x   <- data.frame(a = 1:3, b = 4:6, c = 7:9, d = c(1.23, 4.56, 7.89))
-tbl <- tibble::tribble(
-  ~ Feature,  ~ xtrm_max, ~ impute_max, ~ xtrm_min, ~ impute_min,
-    "a",         NA,        NA,           NA,         NA,
-    "b",         5,         5,            0,          1,
-    "c",         9,         7,            7.1,        7.1
-)
-impute_predictors(x, tbl)
-#>   a b   c    d
-#> 1 1 4 7.1 1.23
-#> 2 2 5 8.0 4.56
-#> 3 3 5 9.0 7.89
 ```
 
 ------------------------------------------------------------------------

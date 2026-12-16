@@ -10,7 +10,6 @@ if ( getRversion() >= "2.15.1" ) {
     c(".",
       "group_var",
       "feature",
-      "Feature",
       ".repeat",
       "rate",
       "name",
