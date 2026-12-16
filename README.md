@@ -6,7 +6,7 @@
 <!-- badges: start -->
 
 ![GitHub
-version](https://img.shields.io/badge/Version-0.0.1.9000-success.svg?style=flat&logo=github)
+version](https://img.shields.io/badge/Version-0.0.3.9000-success.svg?style=flat&logo=github)
 [![CRAN
 status](http://www.r-pkg.org/badges/version/wranglr)](https://cran.r-project.org/package=wranglr)
 [![R-CMD-check](https://github.com/stufield/wranglr/workflows/R-CMD-check/badge.svg)](https://github.com/stufield/wranglr/actions)
@@ -65,7 +65,7 @@ library(help = wranglr)
 ``` r
 scaled <- center_scale(mtcars)
 apply(feature_matrix(scaled), 2, mean) |> sum()  # mean = 0
-#> [1] 3.410697e-16
+#> [1] -1.64365e-15
 apply(feature_matrix(scaled), 2, sd)             # sd = 1
 #>  mpg  cyl disp   hp drat   wt qsec   vs   am gear carb 
 #>    1    1    1    1    1    1    1    1    1    1    1
@@ -90,8 +90,9 @@ rcp
 
 ### Imputing Data
 
-- `impute_outliers()`, `get_outliers()` (`helpr`)
+- `impute_outliers()` (uses `helpr::get_outliers()`)
 - `impute_median()`
+- `impute_missing()`
 
 ``` r
 # Outliers
@@ -195,6 +196,7 @@ levels(bar$a)   # 1 level now
 
 ### Sequence IDs and Annotations (deprecated)
 
-The annotation functions `get_anno()`, `grep_anno()`, `seq_lookup()`, and
-`seqify()` are deprecated as of wranglr 0.0.4 and will be removed in a future
-version. They still work, but each call gives a deprecation warning.
+The annotation functions `get_anno()`, `grep_anno()`, `seq_lookup()`,
+and `seqify()` are deprecated as of wranglr `0.0.4` and will be removed
+in a future version. They still work, but each call gives a deprecation
+warning.

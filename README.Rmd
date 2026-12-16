@@ -103,8 +103,9 @@ library(helpr)   # needs get_outliers()
 
 ### Imputing Data
 
-* `impute_outliers()`, `get_outliers()` (`helpr`)
+* `impute_outliers()` (uses `helpr::get_outliers()`)
 * `impute_median()`
+* `impute_missing()`
 
 ```{r imputing}
 # Outliers
@@ -170,6 +171,7 @@ levels(bar$a)   # 1 level now
 
 ### Sequence IDs and Annotations (deprecated)
 
-The annotation functions `get_anno()`, `grep_anno()`, `seq_lookup()`, and
-`seqify()` are deprecated as of wranglr 0.0.4 and will be removed in a future
-version. They still work, but each call gives a deprecation warning.
+The annotation functions `get_anno()`, `grep_anno()`,
+`seq_lookup()`, and `seqify()` are deprecated as of
+wranglr `0.0.4` and will be removed in a future version.
+They still work, but each call gives a deprecation warning.
