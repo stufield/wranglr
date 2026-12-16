@@ -1,5 +1,12 @@
 # wranglr (development version)
 
+## Deprecated
+
+* `get_anno()`, `grep_anno()`, `seq_lookup()`, and `seqify()` (the `anno`
+  family) are deprecated and will be removed in a future version. There is no
+  replacement. They still work, but each call gives a deprecation warning
+  (class `deprecatedWarning`). Printing a `wranglr_seq` object does not warn.
+
 ## Dependencies
 
 * **withr** is now in `Imports`; `impute_missing()` calls

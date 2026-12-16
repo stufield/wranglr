@@ -1,8 +1,13 @@
-#' Protein Annotations
+#' Protein Annotations `r lifecycle::badge("deprecated")`
 #'
 #' A group of functions that allow for the simple
 #'  search and access of protein annotation information
 #'  based on an internal lookup table.
+#'
+#' @section Deprecated:
+#'   All functions of this family were deprecated in \pkg{wranglr} 0.0.4
+#'   and will be removed in a future version. There is no replacement.
+#'   Each call gives a deprecation warning, but still works.
 #'
 #' @name anno
 #'
@@ -28,6 +33,13 @@ NULL
 #' @importFrom tibble as_tibble
 #' @export
 get_anno <- function() {
+  deprecate_fn("get_anno")
+  .get_anno()
+}
+
+# internal copies, so that the exported functions below, and the print
+# method, warn once (for the call the user made) and not again internally
+.get_anno <- function() {
   as_tibble(annotations_v5.0)
 }
 
@@ -55,8 +67,9 @@ get_anno <- function() {
 #'
 #' @export
 grep_anno <- function(pattern) {
+  deprecate_fn("grep_anno")
   dplyr::filter(
-    get_anno(),
+    .get_anno(),
     grepl(pattern, Target) |
       grepl(pattern, TargetFullName) |
       grepl(pattern, EntrezGeneSymbol) |
@@ -96,8 +109,13 @@ grep_anno <- function(pattern) {
 #' @importFrom tibble tibble as_tibble
 #' @export
 seq_lookup <- function(seq, tbl = NULL) {
+  deprecate_fn("seq_lookup")
+  .seq_lookup(seq, tbl)
+}
+
+.seq_lookup <- function(seq, tbl = NULL) {
   if ( is.null(tbl) ) {
-    lookup <- get_anno()
+    lookup <- .get_anno()
   } else {
     lookup <- as_tibble(tbl)
     lookup$SeqId <- get_seq(lookup$SeqId)
@@ -131,6 +149,7 @@ seq_lookup <- function(seq, tbl = NULL) {
 #'
 #' @export
 seqify <- function(seq) {
+  deprecate_fn("seqify")
   stopifnot("All values of `x` must contain `SeqIds`." = all(is_seq(seq)))
   structure(seq, class = c("wranglr_seq", "character"))
 }
@@ -142,7 +161,7 @@ seqify <- function(seq) {
 #' @importFrom helpr add_color signal_rule liter
 #' @export
 print.wranglr_seq <- function(x, ...) {
-  tbl   <- seq_lookup(as.character(x))
+  tbl   <- .seq_lookup(as.character(x))
   symb1 <- add_color("\u25b6", "cyan")
   symb2 <- add_color("  \u276F  ", "cyan")
   signal_rule("SeqId Lookup", lty = "double", line_col = "magenta")
