@@ -397,9 +397,9 @@ analysis <- function(object, i = NULL) {
   )
 
   if ( is.null(i) ) {
-    lapply(object$splits$split, function(.x) object$data[.x$analysis, ])
+    lapply(object$splits$split, function(.x) object$data[.x$analysis, , drop = FALSE])
   } else {
-    list(object$data[object$splits$split[[i]]$analysis, ])
+    list(object$data[object$splits$split[[i]]$analysis, , drop = FALSE])
   }
 }
 
@@ -430,9 +430,9 @@ assessment <- function(object, i = NULL) {
   )
 
   if ( is.null(i) ) {
-    lapply(object$splits$split, function(.x) object$data[.x$assessment, ])
+    lapply(object$splits$split, function(.x) object$data[.x$assessment, , drop = FALSE])
   } else {
-    list(object$data[object$splits$split[[i]]$assessment, ])
+    list(object$data[object$splits$split[[i]]$assessment, , drop = FALSE])
   }
 }
 
