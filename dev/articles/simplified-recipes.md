@@ -16,7 +16,7 @@ packages, e.g. the [recipes](https://recipes.tidymodels.org) package,
 however comes with significant implementation costs:
 
 1.  `recipes` is in its infancy, still in a zero-point release
-    (currently v1.3.3). As such, development is expected to be ongoing,
+    (currently v1.4.0). As such, development is expected to be ongoing,
     resulting in likely interface changes and other underlying changes
     that would impact end-users. This represents a significant challenge
     to create a stable, production environment.

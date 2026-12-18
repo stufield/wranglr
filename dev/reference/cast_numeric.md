@@ -13,6 +13,8 @@ rules apply during conversion:
 
 - factors are *optionally* converted to numeric
 
+- dates and date-times (`Date`, `POSIXct`) are *never* converted
+
 ## Usage
 
 ``` r
@@ -28,6 +30,12 @@ cast_numeric(x, ..., coerce_factor = TRUE)
 cast_numeric(x, ...)
 
 # S3 method for class 'logical'
+cast_numeric(x, ...)
+
+# S3 method for class 'Date'
+cast_numeric(x, ...)
+
+# S3 method for class 'POSIXt'
 cast_numeric(x, ...)
 
 # S3 method for class 'list'
@@ -83,7 +91,7 @@ tbl <- tibble::tibble(
 cast_numeric(tbl)
 #> # A tibble: 20 × 8
 #>       id chr_id logic  fact     num x           y         z
-#>  * <int>  <dbl> <dbl> <dbl>   <dbl> <chr>   <dbl>     <dbl>
+#>    <int>  <dbl> <dbl> <dbl>   <dbl> <chr>   <dbl>     <dbl>
 #>  1     1      1     1     1 -0.554  foo    0.825  -0.293   
 #>  2     2      2     1     2  0.629  foo    0.274   0.255   
 #>  3     3      3     0     3  2.07   foo    0.570  -0.553   

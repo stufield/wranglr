@@ -8,8 +8,8 @@
 <title>Manipulate and Wrangle Data • wranglr</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Roboto-0.4.10/font.css" rel="stylesheet">
-<link href="deps/Source_Code_Pro-0.4.10/font.css" rel="stylesheet">
+<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Roboto-0.5.0/font.css" rel="stylesheet">
+<link href="deps/Source_Code_Pro-0.5.0/font.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Manipulate and Wrangle Data">
@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="index.html">wranglr</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.0.2.9000</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.0.4.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -108,7 +108,7 @@
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">scaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/center_scale.html">center_scale</a></span><span class="op">(</span><span class="va">mtcars</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply</a></span><span class="op">(</span><span class="fu"><a href="reference/feature_matrix.html">feature_matrix</a></span><span class="op">(</span><span class="va">scaled</span><span class="op">)</span>, <span class="fl">2</span>, <span class="va">mean</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="op">)</span>  <span class="co"># mean = 0</span></span>
-<span><span class="co">#&gt; [1] 3.410697e-16</span></span>
+<span><span class="co">#&gt; [1] -1.64365e-15</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply</a></span><span class="op">(</span><span class="fu"><a href="reference/feature_matrix.html">feature_matrix</a></span><span class="op">(</span><span class="va">scaled</span><span class="op">)</span>, <span class="fl">2</span>, <span class="va">sd</span><span class="op">)</span>             <span class="co"># sd = 1</span></span>
 <span><span class="co">#&gt;  mpg  cyl disp   hp drat   wt qsec   vs   am gear carb </span></span>
 <span><span class="co">#&gt;    1    1    1    1    1    1    1    1    1    1    1</span></span>
@@ -134,9 +134,9 @@
 </h3>
 <ul>
 <li>
-<code><a href="reference/impute_outliers.html">impute_outliers()</a></code>, <code>get_outliers()</code> (<code>helpr</code>)</li>
-<li><code>imputeNAs()</code></li>
-<li><code><a href="reference/impute_predictors.html">impute_predictors()</a></code></li>
+<code><a href="reference/impute_outliers.html">impute_outliers()</a></code> (uses <code><a href="https://stufield.github.io/helpr/reference/get_outliers.html" class="external-link">helpr::get_outliers()</a></code>)</li>
+<li><code><a href="reference/impute.html">impute_median()</a></code></li>
+<li><code><a href="reference/impute.html">impute_missing()</a></code></li>
 </ul>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Outliers</span></span>
@@ -167,27 +167,13 @@
 <span><span class="fu"><a href="https://rdrr.io/r/stats/median.html" class="external-link">median</a></span><span class="op">(</span><span class="va">x</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -0.2214052</span></span>
 <span></span>
-<span><span class="fu">imputeNAs</span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/impute.html">impute_median</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] -0.6264538  0.1836433 -0.2214052  1.5952808 -0.2214052 -0.8204684</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="fu">imputeNAs</span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="fu"><a href="reference/impute.html">impute_median</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; -0.820468384118015 -0.626453810742332 -0.221405243260125  0.183643324222082   1.59528080213779 </span></span>
-<span><span class="co">#&gt;                  1                  1                  2                  1                  1</span></span>
-<span></span>
-<span><span class="co"># Predictors</span></span>
-<span><span class="va">x</span>   <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>a <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span>, b <span class="op">=</span> <span class="fl">4</span><span class="op">:</span><span class="fl">6</span>, c <span class="op">=</span> <span class="fl">7</span><span class="op">:</span><span class="fl">9</span>, d <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.23</span>, <span class="fl">4.56</span>, <span class="fl">7.89</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">tbl</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span> <span class="va">Feature</span>,  <span class="op">~</span> <span class="va">xtrm_max</span>, <span class="op">~</span> <span class="va">impute_max</span>, <span class="op">~</span> <span class="va">xtrm_min</span>, <span class="op">~</span> <span class="va">impute_min</span>,</span>
-<span>    <span class="st">"a"</span>,         <span class="cn">NA</span>,        <span class="cn">NA</span>,           <span class="cn">NA</span>,         <span class="cn">NA</span>,</span>
-<span>    <span class="st">"b"</span>,         <span class="fl">5</span>,         <span class="fl">5</span>,            <span class="fl">0</span>,          <span class="fl">1</span>,</span>
-<span>    <span class="st">"c"</span>,         <span class="fl">9</span>,         <span class="fl">7</span>,            <span class="fl">7.1</span>,        <span class="fl">7.1</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/impute_predictors.html">impute_predictors</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">tbl</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   a b   c    d</span></span>
-<span><span class="co">#&gt; 1 1 4 7.1 1.23</span></span>
-<span><span class="co">#&gt; 2 2 5 8.0 4.56</span></span>
-<span><span class="co">#&gt; 3 3 5 9.0 7.89</span></span></code></pre></div>
+<span><span class="co">#&gt;                  1                  1                  2                  1                  1</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level3">
@@ -251,67 +237,9 @@
 <hr>
 </div>
 <div class="section level3">
-<h3 id="sequence-ids-and-annotations">Sequence IDs and Annotations<a class="anchor" aria-label="anchor" href="#sequence-ids-and-annotations"></a>
+<h3 id="sequence-ids-and-annotations-deprecated">Sequence IDs and Annotations (deprecated)<a class="anchor" aria-label="anchor" href="#sequence-ids-and-annotations-deprecated"></a>
 </h3>
-<ul>
-<li><code>lookup_anno()</code></li>
-<li><code><a href="reference/anno.html">seq_lookup()</a></code></li>
-<li><code><a href="reference/anno.html">seqify()</a></code></li>
-</ul>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">seqs</span> <span class="op">&lt;-</span> <span class="fu">withr</span><span class="fu">::</span><span class="fu"><a href="https://withr.r-lib.org/reference/with_seed.html" class="external-link">with_seed</a></span><span class="op">(</span><span class="fl">101</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">sample_df</span><span class="op">)</span>, <span class="fl">10L</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">seqs</span></span>
-<span><span class="co">#&gt;  [1] "seq.4500.50" "seq.2654.19" "seq.4993.16" "seq.3074.6"  "seq.4721.54" "seq.3516.60"</span></span>
-<span><span class="co">#&gt;  [7] "seq.3194.36" "seq.3197.70" "seq.3448.13" "seq.4719.58"</span></span>
-<span></span>
-<span><span class="co"># NAs for those analytes dropped from menu</span></span>
-<span><span class="fu"><a href="reference/anno.html">seq_lookup</a></span><span class="op">(</span><span class="va">seqs</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 10 × 9</span></span>
-<span><span class="co">#&gt;    seq         SeqId   EntrezGeneSymbol Target          TargetFullName Dilution UniProt List  Reason</span></span>
-<span><span class="co">#&gt;    &lt;chr&gt;       &lt;chr&gt;   &lt;chr&gt;            &lt;chr&gt;           &lt;chr&gt;          &lt;chr&gt;    &lt;chr&gt;   &lt;chr&gt; &lt;chr&gt; </span></span>
-<span><span class="co">#&gt;  1 seq.4500.50 4500-50 CLEC11A          SCGF-alpha      Stem cell gro… 0.5%     Q9Y240  ""    ""    </span></span>
-<span><span class="co">#&gt;  2 seq.2654.19 2654-19 TNFRSF1A         TNF sR-I        Tumor necrosi… 20%      P19438  ""    ""    </span></span>
-<span><span class="co">#&gt;  3 seq.4993.16 4993-16 GSTA3            GSTA3           Glutathione S… 20%      Q16772  ""    ""    </span></span>
-<span><span class="co">#&gt;  4 seq.3074.6  3074-6  LBP              LBP             Lipopolysacch… 0.005%   P18428  ""    ""    </span></span>
-<span><span class="co">#&gt;  5 seq.4721.54 4721-54 TFF3             TFF3            Trefoil facto… 0.5%     Q07654  ""    ""    </span></span>
-<span><span class="co">#&gt;  6 seq.3516.60 3516-60 CXCL12           SDF-1           Stromal cell-… 20%      P48061  ""    ""    </span></span>
-<span><span class="co">#&gt;  7 seq.3194.36 3194-36 GP6              GPVI            Platelet glyc… 0.5%     Q9HCN6  ""    ""    </span></span>
-<span><span class="co">#&gt;  8 seq.3197.70 3197-70 IDE              IDE             Insulin-degra… 20%      P14735  ""    ""    </span></span>
-<span><span class="co">#&gt;  9 seq.3448.13 3448-13 INSR             IR              Insulin recep… 20%      P06213  ""    ""    </span></span>
-<span><span class="co">#&gt; 10 seq.4719.58 4719-58 PDIA3            Protein disulf… Protein disul… 0.5%     P30101  ""    ""</span></span>
-<span></span>
-<span><span class="fu"><a href="reference/anno.html">seqify</a></span><span class="op">(</span><span class="va">seqs</span><span class="op">)</span></span>
-<span><span class="co">#&gt; ══ SeqId Lookup ════════════════════════════════════════════════════════════════════════════════════</span></span>
-<span><span class="co">#&gt;   SeqId-Feature     GeneID       Target                                                   List     Reason</span></span>
-<span><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────────────────────────</span></span>
-<span><span class="co">#&gt; ▶ seq.4500.50    ❯  CLEC11A   ❯  Stem cell growth factor-alpha                         ❯        ❯        </span></span>
-<span><span class="co">#&gt; ▶ seq.2654.19    ❯  TNFRSF1A  ❯  Tumor necrosis factor receptor superfamily member 1A  ❯        ❯        </span></span>
-<span><span class="co">#&gt; ▶ seq.4993.16    ❯  GSTA3     ❯  Glutathione S-transferase A3                          ❯        ❯        </span></span>
-<span><span class="co">#&gt; ▶ seq.3074.6     ❯  LBP       ❯  Lipopolysaccharide-binding protein                    ❯        ❯        </span></span>
-<span><span class="co">#&gt; ▶ seq.4721.54    ❯  TFF3      ❯  Trefoil factor 3                                      ❯        ❯        </span></span>
-<span><span class="co">#&gt; ▶ seq.3516.60    ❯  CXCL12    ❯  Stromal cell-derived factor 1                         ❯        ❯        </span></span>
-<span><span class="co">#&gt; ▶ seq.3194.36    ❯  GP6       ❯  Platelet glycoprotein VI                              ❯        ❯        </span></span>
-<span><span class="co">#&gt; ▶ seq.3197.70    ❯  IDE       ❯  Insulin-degrading enzyme                              ❯        ❯        </span></span>
-<span><span class="co">#&gt; ▶ seq.3448.13    ❯  INSR      ❯  Insulin receptor                                      ❯        ❯        </span></span>
-<span><span class="co">#&gt; ▶ seq.4719.58    ❯  PDIA3     ❯  Protein disulfide-isomerase A3                        ❯        ❯</span></span>
-<span></span>
-<span><span class="co"># Pass `tbl` containing annotations</span></span>
-<span><span class="co"># to reconstitute those missing ones</span></span>
-<span><span class="va">anno</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">sample_df</span>, <span class="st">"anno"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/anno.html">seq_lookup</a></span><span class="op">(</span><span class="va">seqs</span>, tbl <span class="op">=</span> <span class="va">anno</span><span class="op">)</span></span>
-<span><span class="co">#&gt; # A tibble: 10 × 5</span></span>
-<span><span class="co">#&gt;    seq         SeqId   EntrezGeneSymbol Target                         TargetFullName               </span></span>
-<span><span class="co">#&gt;    &lt;chr&gt;       &lt;chr&gt;   &lt;chr&gt;            &lt;chr&gt;                          &lt;chr&gt;                        </span></span>
-<span><span class="co">#&gt;  1 seq.4500.50 4500-50 CLEC11A          SCGF-alpha                     Stem Cell Growth Factor-alpha</span></span>
-<span><span class="co">#&gt;  2 seq.2654.19 2654-19 TNFRSF1A         TNF sR-I                       Tumor necrosis factor recept…</span></span>
-<span><span class="co">#&gt;  3 seq.4993.16 4993-16 GSTA3            GSTA3                          Glutathione S-transferase A3 </span></span>
-<span><span class="co">#&gt;  4 seq.3074.6  3074-6  LBP              LBP                            Lipopolysaccharide-binding p…</span></span>
-<span><span class="co">#&gt;  5 seq.4721.54 4721-54 TFF3             TFF3                           Trefoil factor 3             </span></span>
-<span><span class="co">#&gt;  6 seq.3516.60 3516-60 CXCL12           SDF-1                          Stromal cell-derived factor 1</span></span>
-<span><span class="co">#&gt;  7 seq.3194.36 3194-36 GP6              GPVI                           Platelet glycoprotein VI     </span></span>
-<span><span class="co">#&gt;  8 seq.3197.70 3197-70 IDE              IDE                            Insulin-degrading enzyme     </span></span>
-<span><span class="co">#&gt;  9 seq.3448.13 3448-13 INSR             IR                             Insulin receptor             </span></span>
-<span><span class="co">#&gt; 10 seq.4719.58 4719-58 PDIA3            Protein disulfide isomerase A3 Protein disulfide-isomerase …</span></span></code></pre></div>
+<p>The annotation functions <code><a href="reference/anno.html">get_anno()</a></code>, <code><a href="reference/anno.html">grep_anno()</a></code>, <code><a href="reference/anno.html">seq_lookup()</a></code>, and <code><a href="reference/anno.html">seqify()</a></code> are deprecated as of wranglr <code>0.0.4</code> and will be removed in a future version. They still work, but each call gives a deprecation warning.</p>
 </div>
 </div>
 </div>
