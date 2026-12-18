@@ -41,7 +41,6 @@ jobs:
         with:
           extra-packages:
             any::covr
-            github::stufield/helpr
           needs: coverage
 
       - name: Test coverage & upload Codecov 🚀

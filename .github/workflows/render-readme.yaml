@@ -28,7 +28,6 @@ jobs:
             any::remotes
             any::desc
             any::rmarkdown
-            github::stufield/helpr
             local::.
  
       - name: Render README
